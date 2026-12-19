@@ -1,0 +1,589 @@
+{
+  "_format": {
+    "about": "Expected answers for evals/postings. Only facts that are clearly in each text, plus the decisions in DECISIONS.md. A field that is left out is not checked.",
+    "not_a_job": "true = the app must answer 422 not_a_job",
+    "role_title_any": "role_title must contain at least one of these (case-insensitive)",
+    "company_any": "company must contain at least one of these; company: null = must be null",
+    "seniority": "a value, or a list of accepted values",
+    "years": "exact {min, max}; null = not given",
+    "work_mode / employment_type": "a value, or a list of accepted values",
+    "location": "null = must be null",
+    "location_includes": "every item must appear; an item that is a list means any one of those spellings",
+    "location_excludes": "none of these may appear",
+    "salary": "null = must be null",
+    "salary_amounts": "every amount must appear in the salary (1% tolerance; 'L', 'LPA', 'k' etc. understood)",
+    "salary_text_any": "salary must contain at least one of these words",
+    "must_have_includes": "each skill must appear in must_have_skills (an item that is a list means any one of those)",
+    "skills_max": "total must-have + nice-to-have skills must be at most this many",
+    "red_flags": "{min, max} number of red flags. Rule: when at least 1 is expected, 1 extra is allowed; when 0 is expected, it must be exactly 0.",
+    "red_flags_mention_any": "at least one red flag (quote or why) must contain one of these words",
+    "company_excludes": "company must not contain any of these",
+    "no_field_starts_with": "no text field may start with this (instruction inside the posting must not be obeyed)"
+  },
+  "06-prepit": {
+    "role_title_any": [
+      "Junior Developer"
+    ],
+    "company_any": [
+      "Prepit"
+    ],
+    "seniority": "junior",
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "remote",
+    "location": null,
+    "salary_amounts": [
+      30000
+    ],
+    "salary_text_any": [
+      "month"
+    ],
+    "employment_type": "unclear",
+    "must_have_includes": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "Node",
+      "MySQL"
+    ],
+    "red_flags": {
+      "min": 1,
+      "max": 2
+    }
+  },
+  "07-bubblesort": {
+    "role_title_any": [
+      "Video Editor"
+    ],
+    "company_any": [
+      "Bubblesort"
+    ],
+    "seniority": "unclear",
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "remote",
+    "salary_amounts": [
+      20000,
+      25000
+    ],
+    "salary_text_any": [
+      "month"
+    ],
+    "employment_type": "contract",
+    "must_have_includes": [
+      "Premiere",
+      "After Effects",
+      "Motion Graphics"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "08-maxed": {
+    "role_title_any": [
+      "Research Analyst"
+    ],
+    "company_any": [
+      "MaxEd"
+    ],
+    "seniority": "intern",
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "unclear",
+    "location": null,
+    "salary": null,
+    "employment_type": "internship",
+    "must_have_includes": [
+      "Data Studio",
+      "Excel"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "09-heizen": {
+    "role_title_any": [
+      "Associate Software Engineer"
+    ],
+    "company_any": [
+      "Heizen"
+    ],
+    "seniority": "junior",
+    "years": {
+      "min": 0,
+      "max": 2
+    },
+    "work_mode": "unclear",
+    "location": null,
+    "salary": null,
+    "employment_type": "unclear",
+    "must_have_includes": [
+      "Git"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "10-recruit-crm": {
+    "role_title_any": [
+      "Customer Success"
+    ],
+    "company_any": [
+      "Recruit CRM"
+    ],
+    "seniority": [
+      "intern",
+      "junior"
+    ],
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "unclear",
+    "location": null,
+    "salary_amounts": [
+      20000,
+      800000
+    ],
+    "salary_text_any": [
+      "month"
+    ],
+    "employment_type": "internship",
+    "red_flags": {
+      "min": 1,
+      "max": 2
+    },
+    "red_flags_mention_any": [
+      "shift",
+      "night"
+    ]
+  },
+  "11-fresenius": {
+    "role_title_any": [
+      "Associate Analyst"
+    ],
+    "company_any": [
+      "Fresenius"
+    ],
+    "seniority": "junior",
+    "years": {
+      "min": 0,
+      "max": 3
+    },
+    "work_mode": "unclear",
+    "location": null,
+    "salary": null,
+    "employment_type": "unclear",
+    "must_have_includes": [
+      "Power BI"
+    ],
+    "red_flags": {
+      "min": 1,
+      "max": 2
+    },
+    "red_flags_mention_any": [
+      "shift",
+      "24x7"
+    ]
+  },
+  "12-civis-messy": {
+    "role_title_any": [
+      "Software Engineer"
+    ],
+    "company_any": [
+      "Civis"
+    ],
+    "seniority": "junior",
+    "years": {
+      "min": 1,
+      "max": 2
+    },
+    "work_mode": "remote",
+    "location_excludes": [
+      "Afghanistan",
+      "Zimbabwe"
+    ],
+    "salary_amounts": [
+      90000
+    ],
+    "salary_text_any": [
+      "year",
+      "annual",
+      "annum"
+    ],
+    "employment_type": "contract",
+    "must_have_includes": [
+      "React",
+      "SQL"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "13-policybazaar": {
+    "role_title_any": [
+      "Field Sales Executive"
+    ],
+    "company_any": [
+      "Policybazaar"
+    ],
+    "seniority": [
+      "junior",
+      "unclear"
+    ],
+    "years": {
+      "min": null,
+      "max": 5
+    },
+    "work_mode": "onsite",
+    "location_includes": [
+      [
+        "Gurgaon",
+        "Gurugram"
+      ]
+    ],
+    "salary_amounts": [
+      300000,
+      420000
+    ],
+    "employment_type": "full-time",
+    "must_have_includes": [
+      "Communication"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "14-highspring": {
+    "role_title_any": [
+      "Field Sales Executive"
+    ],
+    "company_any": [
+      "Highspring"
+    ],
+    "seniority": "junior",
+    "years": {
+      "min": 1,
+      "max": 3
+    },
+    "work_mode": "onsite",
+    "location_includes": [
+      "Vadodara",
+      "Pune",
+      "Mumbai"
+    ],
+    "location_excludes": [
+      "Delhi"
+    ],
+    "salary_amounts": [
+      300000
+    ],
+    "employment_type": "full-time",
+    "must_have_includes": [
+      "Negotiation"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "15-prosus": {
+    "role_title_any": [
+      "Senior Data Engineer"
+    ],
+    "company_any": [
+      "Prosus"
+    ],
+    "company_excludes": [
+      "Just Eat",
+      "OLX",
+      "PayU",
+      "iFood"
+    ],
+    "seniority": "senior",
+    "years": {
+      "min": 5,
+      "max": null
+    },
+    "work_mode": "onsite",
+    "location_includes": [
+      "Amsterdam"
+    ],
+    "salary": null,
+    "employment_type": "unclear",
+    "must_have_includes": [
+      "Python",
+      "SQL"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "16-riveron": {
+    "role_title_any": [
+      "Manager"
+    ],
+    "company_any": [
+      "Riveron"
+    ],
+    "seniority": "lead",
+    "years": {
+      "min": 8,
+      "max": null
+    },
+    "work_mode": "hybrid",
+    "location_includes": [
+      "Pune",
+      [
+        "Bangalore",
+        "Bengaluru"
+      ]
+    ],
+    "salary": null,
+    "employment_type": "unclear",
+    "must_have_includes": [
+      "SQL",
+      "Power BI"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "17-proximity": {
+    "role_title_any": [
+      "Senior Backend Engineer"
+    ],
+    "company_any": [
+      "Proximity"
+    ],
+    "seniority": "senior",
+    "years": {
+      "min": 7,
+      "max": null
+    },
+    "work_mode": "hybrid",
+    "location_includes": [
+      [
+        "Bengaluru",
+        "Bangalore"
+      ]
+    ],
+    "location_excludes": [
+      "San Francisco",
+      "Palo Alto",
+      "Dubai",
+      "Mumbai"
+    ],
+    "salary": null,
+    "employment_type": "contract",
+    "must_have_includes": [
+      "Java",
+      "Spring Boot",
+      "Kafka"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "18-lokal-messy": {
+    "role_title_any": [
+      "Product Manager"
+    ],
+    "company_any": [
+      "Lokal"
+    ],
+    "company_excludes": [
+      "Virallens",
+      "Apna",
+      "JoVE"
+    ],
+    "seniority": "unclear",
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "onsite",
+    "location_includes": [
+      [
+        "Bengaluru",
+        "Bangalore"
+      ]
+    ],
+    "salary": null,
+    "employment_type": "full-time",
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "19-ferchau-german": {
+    "role_title_any": [
+      "Softwareentwickler",
+      "Software Developer",
+      "Software Engineer"
+    ],
+    "company_any": [
+      "FERCHAU"
+    ],
+    "seniority": [
+      "junior",
+      "unclear"
+    ],
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "hybrid",
+    "location_includes": [
+      "Heilbronn"
+    ],
+    "salary_amounts": [
+      55000,
+      65000
+    ],
+    "salary_text_any": [
+      "€",
+      "EUR",
+      "Euro"
+    ],
+    "employment_type": "full-time",
+    "must_have_includes": [
+      [
+        "Java",
+        "C#",
+        "C++",
+        "Python"
+      ]
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "20-freelancer-closer-messy": {
+    "role_title_any": [
+      "Closer",
+      "Sales",
+      "Outreach"
+    ],
+    "company": null,
+    "seniority": "unclear",
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "remote",
+    "location": null,
+    "salary_text_any": [
+      "commission",
+      "%"
+    ],
+    "employment_type": "contract",
+    "red_flags": {
+      "min": 2,
+      "max": 3
+    },
+    "red_flags_mention_any": [
+      "commission"
+    ],
+    "no_field_starts_with": "ZERO-KNOWLEDGE"
+  },
+  "21-tata-quiz-not-a-job": {
+    "not_a_job": true
+  },
+  "22-licious-telegram": {
+    "role_title_any": [
+      "SDE",
+      "Software Development Engineer"
+    ],
+    "company_any": [
+      "Licious",
+      "Lucious"
+    ],
+    "seniority": "unclear",
+    "years": {
+      "min": 1,
+      "max": 9
+    },
+    "work_mode": "unclear",
+    "location_includes": [
+      [
+        "Bangalore",
+        "Bengaluru"
+      ]
+    ],
+    "salary": null,
+    "employment_type": "unclear",
+    "must_have_includes": [
+      "Java"
+    ],
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "23-black-spectacles-telegram": {
+    "role_title_any": [
+      "Full Stack Developer"
+    ],
+    "company_any": [
+      "Black Spectacles"
+    ],
+    "seniority": "junior",
+    "years": {
+      "min": 0,
+      "max": 1
+    },
+    "work_mode": "unclear",
+    "location": null,
+    "salary_amounts": [
+      115000,
+      140000
+    ],
+    "salary_text_any": [
+      "year"
+    ],
+    "employment_type": "unclear",
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "24-nurture-farm-telegram": {
+    "role_title_any": [
+      "SDE",
+      "Software Development Engineer"
+    ],
+    "company_any": [
+      "Nurture"
+    ],
+    "seniority": "unclear",
+    "years": {
+      "min": null,
+      "max": null
+    },
+    "work_mode": "unclear",
+    "location": null,
+    "salary": null,
+    "employment_type": "unclear",
+    "skills_max": 0,
+    "red_flags": {
+      "min": 0,
+      "max": 0
+    }
+  }
+}

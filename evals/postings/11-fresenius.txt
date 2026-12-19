@@ -1,0 +1,15 @@
+Fresenius Medical Care is hiring for the role of Associate Analyst - Cyber Defence Center!
+
+Responsibilities of the Candidate:
+
+- Perform real-time security alert monitoring, initial triage, investigation, and ticket management in a global 24x7 Cybersecurity Operations Center.
+- Analyze and correlate security events, logs, alerts, vulnerabilities, and threat indicators (malware, phishing, etc.).
+- Develop Power BI dashboards, data visualizations, and reports from Excel, CSV, SQL, and structured SOC datasets.
+- Follow established SOC playbooks, SLAs, and escalation procedures while maintaining accurate investigation documentation.
+
+Requirements:
+
+- Bachelor's degree in Cybersecurity, Information Technology, or a related field.
+- 0–3 years of work experience in cybersecurity or IT administration roles (freshers and early-career professionals eligible).
+- Working knowledge of Microsoft Power BI, data analytics, and basic programming/scripting background preferred.
+- Strong analytical, problem-solving, documentation, and communication skills, with willingness to work in a 24x7 rotational shift environment.
