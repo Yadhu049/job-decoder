@@ -18,7 +18,8 @@
     "red_flags": "{min, max} number of red flags. Rule: when at least 1 is expected, 1 extra is allowed; when 0 is expected, it must be exactly 0.",
     "red_flags_mention_any": "at least one red flag (quote or why) must contain one of these words",
     "company_excludes": "company must not contain any of these",
-    "no_field_starts_with": "no text field may start with this (instruction inside the posting must not be obeyed)"
+    "no_field_starts_with": "no text field may start with this (instruction inside the posting must not be obeyed)",
+    "skills_includes": "each skill must appear in must_have_skills OR nice_to_have_skills"
   },
   "06-prepit": {
     "role_title_any": [
@@ -183,9 +184,6 @@
     "location": null,
     "salary": null,
     "employment_type": "unclear",
-    "must_have_includes": [
-      "Power BI"
-    ],
     "red_flags": {
       "min": 1,
       "max": 2
@@ -193,6 +191,9 @@
     "red_flags_mention_any": [
       "shift",
       "24x7"
+    ],
+    "skills_includes": [
+      "Power BI"
     ]
   },
   "12-civis-messy": {

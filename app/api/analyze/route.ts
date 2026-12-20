@@ -12,7 +12,7 @@ const MAIN_LIMIT_MS = 15_000; // Flash-Lite's own limit
 const MIN_FALLBACK_MS = 15_000; // only try Flash if at least this much time is left
 // (A polite error beats a rushed or low-quality answer.)
 
-const MIN_CHARS = 100;
+const MIN_CHARS = 40; // real Telegram/WhatsApp posts can be this short
 const MAX_CHARS = 15_000;
 
 const fail = (status: number, code: string, message: string) =>

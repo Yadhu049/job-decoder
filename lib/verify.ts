@@ -40,10 +40,15 @@ const UNIT: Record<string, number> = {
 const AMOUNT = /(\d[\d,]*(?:\.\d+)?)\s*(k|thousand|lpa|lakhs?|lacs?|l|crores?|cr|million|mn|m)?\b/gi;
 const RANGE_JOIN = /^\s*(-|to)\s*$/i;
 
-function amounts(s: string): number[] {
+// "55.000" (European style) means fifty-five thousand: a dot followed by
+// exactly three digits is a thousands separator. "4.2" or "4.25" stay decimals.
+const toNumber = (raw: string) =>
+  /^\d{1,3}\.\d{3}$/.test(raw) ? Number(raw.replace(".", "")) : parseFloat(raw.replace(/,/g, ""));
+
+export function amounts(s: string): number[] {
   const t = normalize(s);
   const found = [...t.matchAll(AMOUNT)].map((m) => ({
-    num: parseFloat(m[1].replace(/,/g, "")),
+    num: toNumber(m[1]),
     unit: m[2]?.toLowerCase(),
     end: (m.index ?? 0) + m[0].length,
     start: m.index ?? 0,
@@ -56,7 +61,7 @@ function amounts(s: string): number[] {
   return found.map((a) => a.num * (a.unit ? UNIT[a.unit] : 1));
 }
 
-const sameAmount = (a: number, b: number) => Math.abs(a - b) <= Math.max(1, b * 0.01);
+export const sameAmount = (a: number, b: number) => Math.abs(a - b) <= Math.max(1, b * 0.01);
 
 function salaryInPosting(salary: string, posting: string): "yes" | "no" | "unsure" {
   if (normalize(posting).includes(normalize(salary))) return "yes";
@@ -89,10 +94,12 @@ export function verify(data: JobAnalysis, posting: string) {
     out.company = null;
   }
 
-  // Location: each part ("Mumbai, India") must appear in the posting
+  // Location: at least one part ("Amsterdam" in "Amsterdam, Netherlands") must
+  // appear in the posting. Models often add the country; that's fine. If no
+  // part is in the text, the location was made up, so remove it.
   if (out.location) {
     const parts = out.location.split(/[,/;]| and /).map((p) => p.trim()).filter(Boolean);
-    if (!parts.every(appears)) {
+    if (!parts.some(appears)) {
       remove("location", out.location, "not found in posting");
       out.location = null;
     }
@@ -105,7 +112,9 @@ export function verify(data: JobAnalysis, posting: string) {
   }
 
   // Years: each number must appear in the posting
-  const postingNumbers = new Set([...text.matchAll(/\d+/g)].map((m) => Number(m[0])));
+  // Read whole numbers: "30,000" is 30000, not "30" and "000" (which would
+  // wrongly count as a 0 in the posting)
+  const postingNumbers = new Set([...text.matchAll(/\d[\d,]*/g)].map((m) => Number(m[0].replace(/,/g, ""))));
   const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
   WORDS.forEach((w, i) => new RegExp(`\\b${w}\\b`).test(text) && postingNumbers.add(i));
   for (const k of ["min", "max"] as const) {

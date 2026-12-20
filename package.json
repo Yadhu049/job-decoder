@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "eval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evals/run.ts"
   },
   "dependencies": {
     "@google/genai": "^3.11.1",

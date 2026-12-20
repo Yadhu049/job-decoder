@@ -33,3 +33,9 @@ What counts as the right answer for the tricky postings. Decided together before
 | 24-nurture-farm-telegram | skills | none allowed | No skills are listed, so any skill would be invented. |
 | 12 / 13 / 15 | work_mode | `remote` / `onsite` / `onsite` | One answer each, no alternatives: Civis says the role will be remote; Policybazaar is field work from Gurgaon; Prosus is based at the Amsterdam office. |
 | all | red-flag counts | 1 extra allowed when ≥1 expected | The model may split one issue into two flags. When 0 is expected, it must be exactly 0. |
+
+## Answer changes after the first run
+
+| Posting | Change | Why |
+|---|---|---|
+| 11-fresenius | Power BI may be must-have OR nice-to-have | Mistake in the expected answer: the text says "Power BI ... preferred", so nice-to-have is correct. The model was right. |
