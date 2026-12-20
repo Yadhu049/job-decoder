@@ -52,5 +52,5 @@ Rules:
 - Keep facts true to the posting. Don't change currencies or periods (per month / per year), and don't drop figures.
 - If something isn't mentioned, use null, [] or "unclear".
 - Red flags must include an exact quote from the posting.
-- Red flags are real risks to the candidate (pay, hours, unclear role, unpaid work), not just unusual wording.
+- Red flags are real risks to the candidate (pay, hours, night or rotating shifts, unclear role, unpaid work), not just unusual wording.
 - If the text is not a job posting, set role_title to null, use "unclear" for choices, and leave the rest null or [].`;

@@ -1,0 +1,2138 @@
+{
+  "ranAt": "2026-12-20T11:15:13.869Z",
+  "commit": "0840181 (uncommitted changes)",
+  "url": "http://localhost:3000",
+  "only": "all",
+  "summary": {
+    "promptVersions": [
+      "p-4d656d"
+    ],
+    "avgTokens": {
+      "input": 748,
+      "output": 268,
+      "thinking": 0
+    },
+    "p95Seconds": 3.6,
+    "removedByVerify": {
+      "years_experience.min": 2,
+      "years_experience.max": 1
+    },
+    "checks": {
+      "passed": 168,
+      "total": 179
+    },
+    "postings": {
+      "fullyCorrect": 10,
+      "checked": 18
+    },
+    "skippedBusy": 1,
+    "errors": 0,
+    "fallbackUsed": 0,
+    "avgSeconds": 2.2,
+    "byField": {
+      "role_title": {
+        "passed": 17,
+        "total": 17
+      },
+      "company": {
+        "passed": 19,
+        "total": 19
+      },
+      "seniority": {
+        "passed": 15,
+        "total": 17
+      },
+      "years": {
+        "passed": 17,
+        "total": 17
+      },
+      "work_mode": {
+        "passed": 16,
+        "total": 17
+      },
+      "employment_type": {
+        "passed": 14,
+        "total": 17
+      },
+      "location": {
+        "passed": 17,
+        "total": 18
+      },
+      "salary": {
+        "passed": 23,
+        "total": 23
+      },
+      "skills": {
+        "passed": 14,
+        "total": 14
+      },
+      "red_flags": {
+        "passed": 15,
+        "total": 19
+      },
+      "not_a_job": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "models": {
+      "gemini-3.5-flash-lite": 17
+    }
+  },
+  "postings": [
+    {
+      "id": "06-prepit",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 2494,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Junior Developer",
+          "company": "Prepit",
+          "seniority": "junior",
+          "years_experience": {
+            "min": null,
+            "max": null
+          },
+          "must_have_skills": [
+            "Java",
+            "Spring Boot",
+            "React",
+            "Node.js",
+            "MySQL",
+            "AI/ML",
+            "Programming fundamentals",
+            "Data structures",
+            "Algorithms",
+            "Databases",
+            "APIs",
+            "Software development practices",
+            "Problem-solving",
+            "Communication",
+            "Attention to detail"
+          ],
+          "nice_to_have_skills": [],
+          "salary": "₹30,000 per month",
+          "work_mode": "remote",
+          "location": null,
+          "employment_type": "full-time",
+          "red_flags": [],
+          "summary": "Prepit is seeking a Junior Developer to join their remote team on a full-time basis for ₹30,000 per month. The role involves supporting software design, development, and testing while working with technologies like Java, React, and Node.js."
+        },
+        "meta": {
+          "requestId": "80b663c6",
+          "promptVersion": "p-4d656d",
+          "totalMs": 2398,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 2394
+            }
+          ],
+          "tokens": {
+            "input": 500,
+            "output": 286,
+            "thinking": 0
+          },
+          "removed": [
+            {
+              "field": "years_experience.min",
+              "value": 0,
+              "reason": "number not found in posting"
+            },
+            {
+              "field": "years_experience.max",
+              "value": 0,
+              "reason": "number not found in posting"
+            }
+          ]
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Junior Developer\", want one of [\"Junior Developer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Prepit\", want one of [\"Prepit\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"junior\", want \"junior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":null}, want {\"min\":null,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"remote\", want \"remote\""
+        },
+        {
+          "field": "employment_type",
+          "pass": false,
+          "detail": "got \"full-time\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got \"₹30,000 per month\", want one of [\"month\"]"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": false,
+          "detail": "got 0 [], want 1-2"
+        }
+      ]
+    },
+    {
+      "id": "07-bubblesort",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 2368,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Video Editor",
+          "company": "Bubblesort",
+          "seniority": "unclear",
+          "years_experience": {
+            "min": null,
+            "max": null
+          },
+          "must_have_skills": [
+            "Adobe Premiere Pro",
+            "After Effects",
+            "Motion graphics",
+            "AI editing tools",
+            "Communication",
+            "Project management"
+          ],
+          "nice_to_have_skills": [],
+          "salary": "₹20,000–₹25,000 per month",
+          "work_mode": "remote",
+          "location": "Pan India",
+          "employment_type": "contract",
+          "red_flags": [],
+          "summary": "Bubblesort is seeking a remote freelance video editor to handle 8 to 15 projects per month on a retainer basis. The ideal candidate will have professional skills in Adobe Premiere Pro, After Effects, and motion graphics."
+        },
+        "meta": {
+          "requestId": "fb80c5ed",
+          "promptVersion": "p-4d656d",
+          "totalMs": 2335,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 2333
+            }
+          ],
+          "tokens": {
+            "input": 397,
+            "output": 232,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Video Editor\", want one of [\"Video Editor\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Bubblesort\", want one of [\"Bubblesort\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":null}, want {\"min\":null,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"remote\", want \"remote\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"contract\", want \"contract\""
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got \"₹20,000–₹25,000 per month\", want one of [\"month\"]"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "08-maxed",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1283,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Research Analyst Internship",
+          "company": "MaxEd",
+          "seniority": "intern",
+          "years_experience": {
+            "min": null,
+            "max": null
+          },
+          "must_have_skills": [
+            "Google Data Studio",
+            "MS Excel",
+            "Team player"
+          ],
+          "nice_to_have_skills": [],
+          "salary": null,
+          "work_mode": "unclear",
+          "location": "Trivandrum, Kerala",
+          "employment_type": "internship",
+          "red_flags": [],
+          "summary": "MaxEd is hiring a Research Analyst Intern to assist in data validation and analysis for live projects. Candidates must be currently pursuing an MBA or PGDM degree with a minimum duration of 60 days."
+        },
+        "meta": {
+          "requestId": "4e82154c",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1242,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1241
+            }
+          ],
+          "tokens": {
+            "input": 321,
+            "output": 197,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Research Analyst Internship\", want one of [\"Research Analyst\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"MaxEd\", want one of [\"MaxEd\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"intern\", want \"intern\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":null}, want {\"min\":null,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"internship\", want \"internship\""
+        },
+        {
+          "field": "location",
+          "pass": false,
+          "detail": "got \"Trivandrum, Kerala\", want null"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "09-heizen",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 2721,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Associate Software Engineer",
+          "company": "Heizen",
+          "seniority": "junior",
+          "years_experience": {
+            "min": 0,
+            "max": 2
+          },
+          "must_have_skills": [
+            "Python",
+            "Java",
+            "JavaScript",
+            "TypeScript",
+            "OOP",
+            "Data structures",
+            "Algorithms",
+            "SQL",
+            "NoSQL",
+            "REST APIs",
+            "Git",
+            "Bachelor's degree in Computer Science, Engineering, or related field"
+          ],
+          "nice_to_have_skills": [],
+          "salary": null,
+          "work_mode": "unclear",
+          "location": null,
+          "employment_type": "unclear",
+          "red_flags": [],
+          "summary": "Heizen is seeking an Associate Software Engineer to write clean code, work with APIs, databases, and cloud infrastructure, and participate in code reviews. Candidates need 0-2 years of experience and proficiency in at least one programming language like Python, Java, or JavaScript/TypeScript."
+        },
+        "meta": {
+          "requestId": "8efea8a9",
+          "promptVersion": "p-4d656d",
+          "totalMs": 2673,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 2671
+            }
+          ],
+          "tokens": {
+            "input": 328,
+            "output": 265,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Associate Software Engineer\", want one of [\"Associate Software Engineer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Heizen\", want one of [\"Heizen\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"junior\", want \"junior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":0,\"max\":2}, want {\"min\":0,\"max\":2}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "10-recruit-crm",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1542,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Customer Success Associate",
+          "company": "Recruit CRM",
+          "seniority": "unclear",
+          "years_experience": {
+            "min": null,
+            "max": null
+          },
+          "must_have_skills": [],
+          "nice_to_have_skills": [],
+          "salary": "INR 20,000 per month during traineeship, and CTC of INR 8,00,000 (INR 6,00,000 base salary + INR 2,00,000 yearly performance pay- paid out quarterly) upon full-time conversion",
+          "work_mode": "unclear",
+          "location": null,
+          "employment_type": "unclear",
+          "red_flags": [
+            {
+              "quote": "Full-Time Opportunity: Based on your performance during the training program, you may be offered a full-time position",
+              "why": "Full-time employment is not guaranteed and is contingent upon performance during an initial 6-month training period."
+            }
+          ],
+          "summary": "Recruit CRM is hiring a Customer Success Associate to answer client queries, build relationships, and provide platform support. The role starts with a 6-month traineeship paying INR 20,000 per month before potential full-time conversion."
+        },
+        "meta": {
+          "requestId": "20fc7288",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1516,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1515
+            }
+          ],
+          "tokens": {
+            "input": 546,
+            "output": 313,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Customer Success Associate\", want one of [\"Customer Success\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Recruit CRM\", want one of [\"Recruit CRM\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": false,
+          "detail": "got \"unclear\", want [\"intern\",\"junior\"]"
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":null}, want {\"min\":null,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "employment_type",
+          "pass": false,
+          "detail": "got \"unclear\", want \"internship\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got \"INR 20,000 per month during traineeship, and CTC of INR 8,00,000 (INR 6,00,000 base salary + INR 2,00,000 yearly performance pay- paid out quarterly) upon full-time conversion\", want one of [\"month\"]"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 1 [\"Full-Time Opportunity: Based on your performance during the training program, you may be offered a full-time position\"], want 1-2"
+        },
+        {
+          "field": "red_flags",
+          "pass": false,
+          "detail": "want a flag mentioning one of [\"shift\",\"night\"]"
+        }
+      ]
+    },
+    {
+      "id": "11-fresenius",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1631,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Associate Analyst - Cyber Defence Center",
+          "company": "Fresenius Medical Care",
+          "seniority": "junior",
+          "years_experience": {
+            "min": 0,
+            "max": 3
+          },
+          "must_have_skills": [
+            "Cybersecurity",
+            "Information Technology",
+            "Analytical skills",
+            "Problem-solving",
+            "Documentation",
+            "Communication skills"
+          ],
+          "nice_to_have_skills": [
+            "Microsoft Power BI",
+            "Data analytics",
+            "Programming",
+            "Scripting"
+          ],
+          "salary": null,
+          "work_mode": "unclear",
+          "location": null,
+          "employment_type": "unclear",
+          "red_flags": [
+            {
+              "quote": "willingness to work in a 24x7 rotational shift environment.",
+              "why": "Requires working in rotational shifts which can disrupt sleep schedules and work-life balance."
+            }
+          ],
+          "summary": "Fresenius Medical Care is hiring an Associate Analyst for their Cyber Defence Center to monitor security alerts and investigate threats. The role requires 0-3 years of experience and involves working in a 24x7 rotational shift environment."
+        },
+        "meta": {
+          "requestId": "a081a5dd",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1600,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1595
+            }
+          ],
+          "tokens": {
+            "input": 375,
+            "output": 302,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Associate Analyst - Cyber Defence Center\", want one of [\"Associate Analyst\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Fresenius Medical Care\", want one of [\"Fresenius\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"junior\", want \"junior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":0,\"max\":3}, want {\"min\":0,\"max\":3}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 1 [\"willingness to work in a 24x7 rotational shift environment.\"], want 1-2"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "want a flag mentioning one of [\"shift\",\"24x7\"]"
+        }
+      ]
+    },
+    {
+      "id": "12-civis-messy",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 3379,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Software Engineer (Contract)",
+          "company": "Civis",
+          "seniority": "junior",
+          "years_experience": {
+            "min": 1,
+            "max": 2
+          },
+          "must_have_skills": [
+            "React",
+            "Python",
+            "Ruby",
+            "Node",
+            "SQL",
+            "JavaScript",
+            "Rails",
+            "Django",
+            "NodeJS",
+            "ReactJS",
+            "AngularJS",
+            "VueJS"
+          ],
+          "nice_to_have_skills": [
+            "Go",
+            "Flask",
+            "APIs",
+            "NoSQL",
+            "Automated software testing",
+            "Continuous integration",
+            "Cloud application deployment",
+            "Amazon Web Services",
+            "D3",
+            "Statistics",
+            "Predictive modeling",
+            "pandas",
+            "scikit-learn",
+            "NumPy",
+            "SciPy",
+            "R",
+            "STATA",
+            "Prompt engineering",
+            "Retrieval-augmented generation",
+            "Fine-tuning workflows"
+          ],
+          "salary": "$90,000 annually",
+          "work_mode": "remote",
+          "location": "Chicago, IL; Washington, DC; Remote (DC, Florida, Illinois, Maryland, Michigan, North Carolina, New York, Pennsylvania, Texas, Vermont, Virginia)",
+          "employment_type": "contract",
+          "red_flags": [],
+          "summary": "Civis is hiring a Software Engineer on a 6-month contract basis to build and support full-stack software applications. The role requires 1-2 years of experience and familiarity with modern web frameworks like React, Python, Ruby, or Node."
+        },
+        "meta": {
+          "requestId": "ee8e3277",
+          "promptVersion": "p-4d656d",
+          "totalMs": 3352,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 3348
+            }
+          ],
+          "tokens": {
+            "input": 3254,
+            "output": 418,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Software Engineer (Contract)\", want one of [\"Software Engineer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Civis\", want one of [\"Civis\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"junior\", want \"junior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":1,\"max\":2}, want {\"min\":1,\"max\":2}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"remote\", want \"remote\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"contract\", want \"contract\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got \"$90,000 annually\", want one of [\"year\",\"annual\",\"annum\"]"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "13-policybazaar",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1685,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Field Sales Executive",
+          "company": "Policybazaar.com",
+          "seniority": "unclear",
+          "years_experience": {
+            "min": null,
+            "max": 5
+          },
+          "must_have_skills": [
+            "English communication",
+            "Persuasion",
+            "Interpersonal skills",
+            "Field sales",
+            "Lead generation"
+          ],
+          "nice_to_have_skills": [],
+          "salary": "₹3,00,000–₹4,20,000 per annum",
+          "work_mode": "onsite",
+          "location": "Gurgaon",
+          "employment_type": "full-time",
+          "red_flags": [],
+          "summary": "Policybazaar.com is hiring a Field Sales Executive for customer engagement and lead generation in Gurgaon. The position offers a full-time schedule with an annual salary range of ₹3,00,000–₹4,20,000."
+        },
+        "meta": {
+          "requestId": "6449c04b",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1633,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1632
+            }
+          ],
+          "tokens": {
+            "input": 462,
+            "output": 247,
+            "thinking": 0
+          },
+          "removed": [
+            {
+              "field": "years_experience.min",
+              "value": 0,
+              "reason": "number not found in posting"
+            }
+          ]
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Field Sales Executive\", want one of [\"Field Sales Executive\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Policybazaar.com\", want one of [\"Policybazaar\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"unclear\", want [\"junior\",\"unclear\"]"
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":5}, want {\"min\":null,\"max\":5}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"onsite\", want \"onsite\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"full-time\", want \"full-time\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "14-highspring",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 2092,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Field Sales Executive",
+          "company": "Highspring India",
+          "seniority": "junior",
+          "years_experience": {
+            "min": 1,
+            "max": 3
+          },
+          "must_have_skills": [
+            "field sales",
+            "direct sales",
+            "business development",
+            "communication",
+            "persuasion",
+            "negotiation",
+            "relationship-building",
+            "mobile applications",
+            "digital reporting",
+            "sales records"
+          ],
+          "nice_to_have_skills": [],
+          "salary": "₹3,00,000 per annum",
+          "work_mode": "onsite",
+          "location": "Vadodara, Pune, and Mumbai",
+          "employment_type": "full-time",
+          "red_flags": [
+            {
+              "quote": "Work toward achieving assigned monthly and quarterly targets.",
+              "why": "Stated expectation of meeting assigned sales targets creates pressure on the role."
+            }
+          ],
+          "summary": "Highspring India is seeking a Field Sales Executive with 1 to 3 years of experience to drive business growth across Vadodara, Pune, and Mumbai. The position is a full-time, onsite role offering a fixed annual compensation of ₹3,00,000."
+        },
+        "meta": {
+          "requestId": "6fa9716a",
+          "promptVersion": "p-4d656d",
+          "totalMs": 2043,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 2041
+            }
+          ],
+          "tokens": {
+            "input": 509,
+            "output": 317,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Field Sales Executive\", want one of [\"Field Sales Executive\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Highspring India\", want one of [\"Highspring\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"junior\", want \"junior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":1,\"max\":3}, want {\"min\":1,\"max\":3}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"onsite\", want \"onsite\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"full-time\", want \"full-time\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": false,
+          "detail": "got 1 [\"Work toward achieving assigned monthly and quarterly targets.\"], want 0"
+        }
+      ]
+    },
+    {
+      "id": "15-prosus",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 3519,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Senior Data Engineer, Training Data Platform",
+          "company": "Prosus",
+          "seniority": "senior",
+          "years_experience": {
+            "min": 5,
+            "max": null
+          },
+          "must_have_skills": [
+            "Python",
+            "SQL",
+            "Spark",
+            "Ray",
+            "Beam",
+            "Cloud storage",
+            "Workflow orchestration",
+            "Data quality",
+            "Versioning",
+            "Lineage"
+          ],
+          "nice_to_have_skills": [
+            "LLM datasets",
+            "Commerce data",
+            "Content extraction",
+            "Synthetic data generation",
+            "Agents for data tasks",
+            "AWS",
+            "Databricks",
+            "EMR"
+          ],
+          "salary": null,
+          "work_mode": "hybrid",
+          "location": "Amsterdam",
+          "employment_type": "unclear",
+          "red_flags": [],
+          "summary": "Prosus is seeking a Senior Data Engineer in Amsterdam to build and operate the training-data platform for their Large Commerce Model, Magnet. You will collaborate with scientists and ML engineers to manage acquisition, processing, synthetic generation, and dataset versioning."
+        },
+        "meta": {
+          "requestId": "30b5e731",
+          "promptVersion": "p-4d656d",
+          "totalMs": 3480,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 3478
+            }
+          ],
+          "tokens": {
+            "input": 1620,
+            "output": 295,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Senior Data Engineer, Training Data Platform\", want one of [\"Senior Data Engineer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Prosus\", want one of [\"Prosus\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"senior\", want \"senior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":5,\"max\":null}, want {\"min\":5,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": false,
+          "detail": "got \"hybrid\", want \"onsite\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "16-riveron",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 3563,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Manager - Financial Data Engineering & BI",
+          "company": "Riveron",
+          "seniority": "lead",
+          "years_experience": {
+            "min": 8,
+            "max": null
+          },
+          "must_have_skills": [
+            "Accounting",
+            "FP&A",
+            "Financial reporting",
+            "Data engineering",
+            "BI",
+            "Microsoft Fabric",
+            "Snowflake",
+            "Databricks",
+            "Azure",
+            "Power BI",
+            "Tableau",
+            "SQL",
+            "Data modeling",
+            "Python",
+            "PySpark"
+          ],
+          "nice_to_have_skills": [
+            "Alteryx",
+            "CA",
+            "CMA",
+            "CPA",
+            "MBA (Finance)"
+          ],
+          "salary": null,
+          "work_mode": "hybrid",
+          "location": "Pune, IN; Bangalore, IN",
+          "employment_type": "full-time",
+          "red_flags": [],
+          "summary": "Riveron is seeking a Manager for Financial Data Engineering & BI in Pune or Bangalore with at least 8 years of experience combining finance depth and hands-on data skills. The role involves leading client delivery, managing a team of engineers, and building data pipelines and BI reports in a hybrid work environment."
+        },
+        "meta": {
+          "requestId": "d279c805",
+          "promptVersion": "p-4d656d",
+          "totalMs": 3525,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 3524
+            }
+          ],
+          "tokens": {
+            "input": 1132,
+            "output": 324,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Manager - Financial Data Engineering & BI\", want one of [\"Manager\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Riveron\", want one of [\"Riveron\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"lead\", want \"lead\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":8,\"max\":null}, want {\"min\":8,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"hybrid\", want \"hybrid\""
+        },
+        {
+          "field": "employment_type",
+          "pass": false,
+          "detail": "got \"full-time\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "17-proximity",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 2245,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Senior Backend Engineer - Java",
+          "company": "Proximity Works",
+          "seniority": "senior",
+          "years_experience": {
+            "min": 7,
+            "max": null
+          },
+          "must_have_skills": [
+            "Java",
+            "Spring Boot",
+            "Spring ecosystem",
+            "REST APIs",
+            "Microservices",
+            "Distributed systems",
+            "Concurrency",
+            "Asynchronous processing",
+            "SQL databases",
+            "PostgreSQL",
+            "MySQL",
+            "Redis",
+            "Kafka",
+            "AWS",
+            "Docker",
+            "Kubernetes",
+            "CI/CD pipelines",
+            "Production debugging",
+            "Performance optimization"
+          ],
+          "nice_to_have_skills": [
+            "NoSQL databases"
+          ],
+          "salary": null,
+          "work_mode": "hybrid",
+          "location": "Bengaluru, Karnataka, India",
+          "employment_type": "contract",
+          "red_flags": [],
+          "summary": "Proximity Works is seeking a Senior Backend Engineer with Java and Spring Boot experience for a 6-month contract role in Bengaluru. The position involves designing scalable backend services and microservices for subscriptions and payments at scale."
+        },
+        "meta": {
+          "requestId": "62d3ebe6",
+          "promptVersion": "p-4d656d",
+          "totalMs": 2214,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 2212
+            }
+          ],
+          "tokens": {
+            "input": 883,
+            "output": 303,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Senior Backend Engineer - Java\", want one of [\"Senior Backend Engineer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Proximity Works\", want one of [\"Proximity\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"senior\", want \"senior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":7,\"max\":null}, want {\"min\":7,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"hybrid\", want \"hybrid\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"contract\", want \"contract\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "18-lokal-messy",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1538,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Product Manager II/SPM ( Gyan TV )",
+          "company": "Lokal App",
+          "seniority": "mid",
+          "years_experience": {
+            "min": null,
+            "max": null
+          },
+          "must_have_skills": [
+            "Consumer-facing product experience",
+            "User empathy",
+            "A/B testing",
+            "Data analysis"
+          ],
+          "nice_to_have_skills": [
+            "Vernacular consumer product experience",
+            "India consumer product experience",
+            "Subscription funnel ownership",
+            "Freemium funnel ownership"
+          ],
+          "salary": null,
+          "work_mode": "onsite",
+          "location": "Bengaluru, Karnataka, India",
+          "employment_type": "full-time",
+          "red_flags": [],
+          "summary": "Lokal App is hiring an on-site Product Manager II/SPM for Gyan TV in Bengaluru to own product areas and drive business outcomes. The role requires experience with high-MAU consumer products, data-driven decision-making, and close collaboration with marketing and business teams."
+        },
+        "meta": {
+          "requestId": "4de7db8d",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1508,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1504
+            }
+          ],
+          "tokens": {
+            "input": 1204,
+            "output": 269,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Product Manager II/SPM ( Gyan TV )\", want one of [\"Product Manager\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Lokal App\", want one of [\"Lokal\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "seniority",
+          "pass": false,
+          "detail": "got \"mid\", want \"unclear\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":null}, want {\"min\":null,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"onsite\", want \"onsite\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"full-time\", want \"full-time\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "19-ferchau-german",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 2768,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Softwareentwickler/in",
+          "company": "FERCHAU GmbH Niederlassung Heilbronn",
+          "seniority": "unclear",
+          "years_experience": {
+            "min": null,
+            "max": null
+          },
+          "must_have_skills": [
+            "Informatik",
+            "Softwareentwicklung",
+            "Programmierung",
+            "Java",
+            "C#",
+            "C++",
+            "Python"
+          ],
+          "nice_to_have_skills": [
+            ".NET"
+          ],
+          "salary": "55.000 € – 65.000 €/Jahr",
+          "work_mode": "hybrid",
+          "location": "Heilbronn, Neckar",
+          "employment_type": "full-time",
+          "red_flags": [
+            {
+              "quote": "Stelle im Rahmen der Arbeitnehmerüberlassung",
+              "why": "The position is offered as temporary employment (Arbeitnehmerüberlassung), which means working as a temp or staff leasing rather than a direct permanent hire with the end client."
+            }
+          ],
+          "summary": "FERCHAU GmbH in Heilbronn is seeking a Software Developer for full-time employment through staff leasing. The role involves designing, developing, and testing software solutions across industries like automotive and medical technology."
+        },
+        "meta": {
+          "requestId": "8b38e605",
+          "promptVersion": "p-4d656d",
+          "totalMs": 2742,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 2740
+            }
+          ],
+          "tokens": {
+            "input": 782,
+            "output": 325,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Softwareentwickler/in\", want one of [\"Softwareentwickler\",\"Software Developer\",\"Software Engineer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"FERCHAU GmbH Niederlassung Heilbronn\", want one of [\"FERCHAU\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"unclear\", want [\"junior\",\"unclear\"]"
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":null}, want {\"min\":null,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"hybrid\", want \"hybrid\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"full-time\", want \"full-time\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got \"55.000 € – 65.000 €/Jahr\", want one of [\"€\",\"EUR\",\"Euro\"]"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": false,
+          "detail": "got 1 [\"Stelle im Rahmen der Arbeitnehmerüberlassung\"], want 0"
+        }
+      ]
+    },
+    {
+      "id": "20-freelancer-closer-messy",
+      "status": 503,
+      "outcome": "skipped_busy",
+      "ms": 4441,
+      "response": {
+        "ok": false,
+        "code": "busy",
+        "message": "The AI is busy right now. Please try again in a minute.",
+        "meta": {
+          "requestId": "47394ab3",
+          "promptVersion": "p-4d656d",
+          "totalMs": 4401,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": false,
+              "ms": 609,
+              "kind": "busy"
+            },
+            {
+              "model": "gemini-3.8-flash",
+              "ok": false,
+              "ms": 3791,
+              "kind": "busy"
+            }
+          ],
+          "tokens": null,
+          "removed": []
+        }
+      },
+      "checks": []
+    },
+    {
+      "id": "21-tata-quiz-not-a-job",
+      "status": 422,
+      "outcome": "checked",
+      "ms": 1240,
+      "response": {
+        "ok": false,
+        "code": "not_a_job",
+        "message": "This doesn't look like a job posting. Try pasting the job description.",
+        "meta": {
+          "requestId": "37815c55",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1137,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1136
+            }
+          ],
+          "tokens": {
+            "input": 410,
+            "output": 165,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "checks": [
+        {
+          "field": "not_a_job",
+          "pass": true,
+          "detail": "ok"
+        }
+      ]
+    },
+    {
+      "id": "22-licious-telegram",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1393,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Software Development Engineer",
+          "company": "Licious",
+          "seniority": "unclear",
+          "years_experience": {
+            "min": 1,
+            "max": 9
+          },
+          "must_have_skills": [
+            "Java"
+          ],
+          "nice_to_have_skills": [],
+          "salary": null,
+          "work_mode": "unclear",
+          "location": "Bangalore",
+          "employment_type": "unclear",
+          "red_flags": [],
+          "summary": "Licious is hiring Software Development Engineers with Java Backend experience for roles ranging from SDE-1 to SDE-3. The positions are located in Bangalore and open to recent graduates from 2021, 2022, and 2023."
+        },
+        "meta": {
+          "requestId": "1d9340a9",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1365,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1362
+            }
+          ],
+          "tokens": {
+            "input": 283,
+            "output": 198,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Software Development Engineer\", want one of [\"SDE\",\"Software Development Engineer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Licious\", want one of [\"Licious\",\"Lucious\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":1,\"max\":9}, want {\"min\":1,\"max\":9}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "23-black-spectacles-telegram",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1699,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "Full Stack Developer",
+          "company": "Black Spectacles",
+          "seniority": "junior",
+          "years_experience": {
+            "min": 0,
+            "max": 1
+          },
+          "must_have_skills": [],
+          "nice_to_have_skills": [],
+          "salary": "$115,000 - $140,000/year",
+          "work_mode": "unclear",
+          "location": null,
+          "employment_type": "unclear",
+          "red_flags": [],
+          "summary": "Black Spectacles is hiring a Full Stack Developer with 0 to 1 year of experience. The position offers a stipend of $115,000 to $140,000 per year."
+        },
+        "meta": {
+          "requestId": "5fa6d925",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1667,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1666
+            }
+          ],
+          "tokens": {
+            "input": 274,
+            "output": 196,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"Full Stack Developer\", want one of [\"Full Stack Developer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Black Spectacles\", want one of [\"Black Spectacles\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"junior\", want \"junior\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":0,\"max\":1}, want {\"min\":0,\"max\":1}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got \"$115,000 - $140,000/year\", want one of [\"year\"]"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    },
+    {
+      "id": "24-nurture-farm-telegram",
+      "status": 200,
+      "outcome": "checked",
+      "ms": 1766,
+      "response": {
+        "ok": true,
+        "model": "gemini-3.5-flash-lite",
+        "usedFallback": false,
+        "data": {
+          "role_title": "sde1/2",
+          "company": "Nurture.farm",
+          "seniority": "unclear",
+          "years_experience": {
+            "min": null,
+            "max": null
+          },
+          "must_have_skills": [],
+          "nice_to_have_skills": [],
+          "salary": null,
+          "work_mode": "unclear",
+          "location": null,
+          "employment_type": "unclear",
+          "red_flags": [],
+          "summary": "Nurture.farm is hiring for the role of sde1/2. Interested candidates can apply via the provided Google Form link."
+        },
+        "meta": {
+          "requestId": "cd8161bf",
+          "promptVersion": "p-4d656d",
+          "totalMs": 1737,
+          "cache": "skipped",
+          "attempts": [
+            {
+              "model": "gemini-3.5-flash-lite",
+              "ok": true,
+              "ms": 1735
+            }
+          ],
+          "tokens": {
+            "input": 182,
+            "output": 163,
+            "thinking": 0
+          },
+          "removed": []
+        }
+      },
+      "model": "gemini-3.5-flash-lite",
+      "usedFallback": false,
+      "checks": [
+        {
+          "field": "role_title",
+          "pass": true,
+          "detail": "got \"sde1/2\", want one of [\"SDE\",\"Software Development Engineer\"]"
+        },
+        {
+          "field": "company",
+          "pass": true,
+          "detail": "got \"Nurture.farm\", want one of [\"Nurture\"]"
+        },
+        {
+          "field": "seniority",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "years",
+          "pass": true,
+          "detail": "got {\"min\":null,\"max\":null}, want {\"min\":null,\"max\":null}"
+        },
+        {
+          "field": "work_mode",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "employment_type",
+          "pass": true,
+          "detail": "got \"unclear\", want \"unclear\""
+        },
+        {
+          "field": "location",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "salary",
+          "pass": true,
+          "detail": "got null, want null"
+        },
+        {
+          "field": "skills",
+          "pass": true,
+          "detail": "got 0 skills [], want at most 0"
+        },
+        {
+          "field": "red_flags",
+          "pass": true,
+          "detail": "got 0 [], want 0"
+        }
+      ]
+    }
+  ]
+}
