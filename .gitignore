@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# eval posting texts: real third-party postings, kept local only (see evals/SOURCES.md)
+/evals/postings/
+/evals/dev/

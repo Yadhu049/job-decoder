@@ -1,6 +1,10 @@
 # Eval postings: sources
 
 All postings are real, public job listings, fetched 2026-12-19. None are written by hand.
+
+The posting texts themselves are not in this repo (they belong to their authors), only these links,
+the expected answers, the decisions and the run results. To run the eval, save each posting's text as
+`evals/postings/<file>.txt` (and `evals/dev/<file>.txt`), then run `npm run eval`.
 Personal details (recruiter names, emails, bidder usernames, referral links) were removed.
 Format: most files are the description, plus the title, company and location lines when the
 page shows them separately (what the app's hint asks users to paste). Files ending in
