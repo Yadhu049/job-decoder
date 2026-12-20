@@ -209,7 +209,8 @@ async function main() {
     try {
       const res = await fetch(`${URL_BASE}/api/analyze`, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        // always a fresh answer: never measure cached results
+        headers: { "content-type": "application/json", "x-no-cache": "1" },
         body: JSON.stringify({ text: posting }),
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });

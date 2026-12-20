@@ -1,6 +1,7 @@
 import { callModel, type Attempt, type Tokens } from "@/lib/gemini";
 import { verify, type Removal } from "@/lib/verify";
 import { hashText, logRequest, newRequestId, PROMPT_VERSION } from "@/lib/log";
+import { cacheKey, getCached, setCached } from "@/lib/cache";
 
 // POST /api/analyze   body: { "text": "<job posting>" }
 // Runs on our server only, so the API key never reaches the browser.
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
   let inputChars = 0;
   let inputHash: string | null = null;
   let fallbackSkipped = false;
+  let cache: "hit" | "miss" | "skipped" | null = null; // null = never reached the cache (input error)
 
   const finish = (status: number, body: { ok: boolean; code?: string; [k: string]: unknown }) => {
     const totalMs = Date.now() - started;
@@ -52,6 +54,7 @@ export async function POST(request: Request) {
       })),
       usedFallback: attempts.length > 1,
       fallbackSkipped,
+      cache,
       tokens,
       removed: removed.map((r) => ({ field: r.field, reason: r.reason })), // no values in logs
     });
@@ -59,6 +62,7 @@ export async function POST(request: Request) {
       requestId,
       promptVersion: PROMPT_VERSION,
       totalMs,
+      cache,
       attempts: attempts.map((a) => ({ model: a.model, ok: a.ok, ms: a.ms, ...(a.ok ? {} : { kind: a.kind }) })),
       tokens,
       removed,
@@ -91,6 +95,20 @@ export async function POST(request: Request) {
   }
 
   const simulate = request.headers.get("x-simulate"); // dev-only testing switch (see lib/gemini.ts)
+
+  // 1b. Cache: the same posting with the same prompt -> instant answer, no AI call.
+  //     "x-no-cache: 1" skips it (the eval uses this to always get a fresh answer).
+  const key = cacheKey(posting, MAIN_MODEL);
+  if (request.headers.get("x-no-cache") === "1" || simulate) {
+    cache = "skipped";
+  } else {
+    const hit = getCached(key);
+    if (hit) {
+      cache = "hit";
+      return finish(hit.status, hit.body as { ok: boolean });
+    }
+    cache = "miss";
+  }
 
   // 2. Main model
   let model = MAIN_MODEL;
@@ -130,8 +148,12 @@ export async function POST(request: Request) {
 
   // 6. Not a job posting?
   if (data.role_title === null) {
-    return fail(422, "not_a_job", "This doesn't look like a job posting. Try pasting the job description.");
+    const body = { ok: false, code: "not_a_job", message: "This doesn't look like a job posting. Try pasting the job description." };
+    if (cache === "miss") setCached(key, { status: 422, body });
+    return finish(422, body);
   }
 
-  return finish(200, { ok: true, model, usedFallback, data });
+  const body = { ok: true, model, usedFallback, data };
+  if (cache === "miss") setCached(key, { status: 200, body });
+  return finish(200, body);
 }
