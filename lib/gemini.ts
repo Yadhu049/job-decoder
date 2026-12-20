@@ -5,16 +5,20 @@ import { JobAnalysis, jobAnalysisJsonSchema, PROMPT } from "./job-schema";
 // Returns the schema-checked analysis, or a failure "kind" the route can act on.
 
 export type FailureKind = "timeout" | "busy" | "rate_limited" | "bad_output" | "ai_error";
-export type Attempt =
+export type Tokens = { input: number; output: number; thinking: number };
+type Outcome =
   | { ok: true; data: JobAnalysis }
   | { ok: false; kind: FailureKind; detail: string };
+// Every attempt also reports which model ran, how long it took and the tokens
+// Gemini says it used (null when the call never got an answer).
+export type Attempt = Outcome & { model: string; ms: number; tokens: Tokens | null };
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 // Dev-only switch to fake failures, so the fallback can be tested on purpose.
 // Send header "x-simulate: <model>=<kind>" (e.g. gemini-3.5-flash-lite=busy).
 // Ignored completely outside `npm run dev`.
-async function simulated(model: string, timeoutMs: number, simulate?: string | null): Promise<Attempt | null> {
+async function simulated(model: string, timeoutMs: number, simulate?: string | null): Promise<Outcome | null> {
   if (process.env.NODE_ENV !== "development" || !simulate) return null;
   for (const rule of simulate.split(",")) {
     const [m, kind] = rule.split("=").map((s) => s.trim());
@@ -33,6 +37,19 @@ export async function callModel(
   timeoutMs: number,
   simulate?: string | null,
 ): Promise<Attempt> {
+  const started = Date.now();
+  const usage: { tokens: Tokens | null } = { tokens: null };
+  const outcome = await attemptOnce(model, posting, timeoutMs, simulate, usage);
+  return { ...outcome, model, ms: Date.now() - started, tokens: usage.tokens };
+}
+
+async function attemptOnce(
+  model: string,
+  posting: string,
+  timeoutMs: number,
+  simulate: string | null | undefined,
+  usage: { tokens: Tokens | null },
+): Promise<Outcome> {
   const fake = await simulated(model, timeoutMs, simulate);
   if (fake) return fake;
 
@@ -49,6 +66,15 @@ export async function callModel(
       },
     });
     raw = res.text;
+    // Gemini reports the tokens it used; we only copy them
+    const u = res.usageMetadata;
+    if (u) {
+      usage.tokens = {
+        input: u.promptTokenCount ?? 0,
+        output: u.candidatesTokenCount ?? 0,
+        thinking: u.thoughtsTokenCount ?? 0,
+      };
+    }
   } catch (err) {
     const status = (err as { status?: number }).status;
     const name = (err as Error).name;

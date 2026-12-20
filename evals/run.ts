@@ -263,7 +263,20 @@ function summarize(results: PostingResult[]) {
   const allChecks = checked.flatMap((r) => r.checks);
   const models: Record<string, number> = {};
   for (const r of checked) if (r.model) models[r.model] = (models[r.model] ?? 0) + 1;
+  // From each response's "meta" block (observability)
+  type Meta = { tokens?: { input: number; output: number; thinking: number } | null; removed?: { field: string }[]; promptVersion?: string };
+  const metas = checked.map((r) => (r.response as { meta?: Meta })?.meta).filter((m): m is Meta => !!m);
+  const withTokens = metas.filter((m) => m.tokens);
+  const avg = (f: (m: Meta) => number) => (withTokens.length ? Math.round(withTokens.reduce((s, m) => s + f(m), 0) / withTokens.length) : 0);
+  const removedByField: Record<string, number> = {};
+  for (const m of metas) for (const r of m.removed ?? []) removedByField[r.field] = (removedByField[r.field] ?? 0) + 1;
+  const times = checked.map((r) => r.ms).sort((a, b) => a - b);
+  const p95 = times.length ? +(times[Math.min(times.length - 1, Math.ceil(times.length * 0.95) - 1)] / 1000).toFixed(1) : 0;
   return {
+    promptVersions: [...new Set(metas.map((m) => m.promptVersion))],
+    avgTokens: { input: avg((m) => m.tokens!.input), output: avg((m) => m.tokens!.output), thinking: avg((m) => m.tokens!.thinking) },
+    p95Seconds: p95,
+    removedByVerify: removedByField,
     checks: { passed: allChecks.filter((c) => c.pass).length, total: allChecks.length },
     postings: { fullyCorrect: checked.filter((r) => r.checks.every((c) => c.pass)).length, checked: checked.length },
     skippedBusy: results.filter((r) => r.outcome === "skipped_busy").length,
@@ -279,6 +292,9 @@ function printSummary(s: ReturnType<typeof summarize>) {
   const pct = s.checks.total ? ((100 * s.checks.passed) / s.checks.total).toFixed(1) : "0";
   console.log("\nBy field:  " + Object.entries(s.byField).map(([f, v]) => `${f} ${v.passed}/${v.total}`).join(" · "));
   console.log(`Overall:   ${s.checks.passed}/${s.checks.total} checks (${pct}%) · postings fully correct: ${s.postings.fullyCorrect}/${s.postings.checked}`);
+  const removed = Object.entries(s.removedByVerify).map(([f, n]) => `${f} ×${n}`).join(", ") || "none";
+  console.log(`Cost:      avg tokens in ${s.avgTokens.input} · out ${s.avgTokens.output} · thinking ${s.avgTokens.thinking} · p95 ${s.p95Seconds}s · prompt ${s.promptVersions.join(", ") || "?"}`);
+  console.log(`Verify:    removed ${removed}`);
   console.log(`Models:    ${Object.entries(s.models).map(([m, n]) => `${m} ${n}`).join(" · ") || "-"} · fallback ${s.fallbackUsed} · skipped (busy) ${s.skippedBusy} · errors ${s.errors} · avg ${s.avgSeconds}s`);
 }
 

@@ -1,5 +1,6 @@
-import { callModel, type Attempt, type FailureKind } from "@/lib/gemini";
-import { verify } from "@/lib/verify";
+import { callModel, type Attempt, type Tokens } from "@/lib/gemini";
+import { verify, type Removal } from "@/lib/verify";
+import { hashText, logRequest, newRequestId, PROMPT_VERSION } from "@/lib/log";
 
 // POST /api/analyze   body: { "text": "<job posting>" }
 // Runs on our server only, so the API key never reaches the browser.
@@ -15,12 +16,56 @@ const MIN_FALLBACK_MS = 15_000; // only try Flash if at least this much time is 
 const MIN_CHARS = 40; // real Telegram/WhatsApp posts can be this short
 const MAX_CHARS = 15_000;
 
-const fail = (status: number, code: string, message: string) =>
-  Response.json({ ok: false, code, message }, { status });
+const sumTokens = (attempts: Attempt[]): Tokens | null => {
+  const used = attempts.map((a) => a.tokens).filter((t): t is Tokens => t !== null);
+  if (!used.length) return null;
+  return used.reduce((s, t) => ({ input: s.input + t.input, output: s.output + t.output, thinking: s.thinking + t.thinking }));
+};
 
 export async function POST(request: Request) {
   const started = Date.now();
   const timeLeft = () => TOTAL_BUDGET_MS - (Date.now() - started);
+
+  // Observability: everything below ends in finish(), which adds a "meta" block
+  // to the response and writes ONE structured log line (never the posting text).
+  const requestId = newRequestId();
+  const attempts: Attempt[] = [];
+  let removed: Removal[] = [];
+  let inputChars = 0;
+  let inputHash: string | null = null;
+  let fallbackSkipped = false;
+
+  const finish = (status: number, body: { ok: boolean; code?: string; [k: string]: unknown }) => {
+    const totalMs = Date.now() - started;
+    const tokens = sumTokens(attempts);
+    logRequest({
+      requestId,
+      promptVersion: PROMPT_VERSION,
+      status,
+      code: body.ok ? "ok" : body.code,
+      totalMs,
+      inputChars,
+      inputHash,
+      attempts: attempts.map((a) => ({
+        model: a.model, ok: a.ok, ms: a.ms, tokens: a.tokens,
+        ...(a.ok ? {} : { kind: a.kind, detail: a.detail }),
+      })),
+      usedFallback: attempts.length > 1,
+      fallbackSkipped,
+      tokens,
+      removed: removed.map((r) => ({ field: r.field, reason: r.reason })), // no values in logs
+    });
+    const meta = {
+      requestId,
+      promptVersion: PROMPT_VERSION,
+      totalMs,
+      attempts: attempts.map((a) => ({ model: a.model, ok: a.ok, ms: a.ms, ...(a.ok ? {} : { kind: a.kind }) })),
+      tokens,
+      removed,
+    };
+    return Response.json({ ...body, meta }, { status });
+  };
+  const fail = (status: number, code: string, message: string) => finish(status, { ok: false, code, message });
 
   // 1. Read and check the input (no AI involved, costs nothing)
   let text: unknown;
@@ -33,6 +78,8 @@ export async function POST(request: Request) {
     return fail(400, "empty", "Paste a job posting first.");
   }
   const posting = text.trim();
+  inputChars = posting.length;
+  inputHash = hashText(posting);
   if (/^https?:\/\/\S+$/i.test(posting)) {
     return fail(400, "url_only", "Links aren't supported yet. Open the page and copy-paste the job description.");
   }
@@ -49,29 +96,24 @@ export async function POST(request: Request) {
   let model = MAIN_MODEL;
   let usedFallback = false;
   let attempt: Attempt = await callModel(MAIN_MODEL, posting, Math.min(MAIN_LIMIT_MS, timeLeft()), simulate);
-  const failures: FailureKind[] = [];
+  attempts.push(attempt);
 
   // 3. Fallback model, only if there's realistically enough time
   if (!attempt.ok) {
-    failures.push(attempt.kind);
-    console.warn(`[analyze] ${MAIN_MODEL} failed (${attempt.kind}): ${attempt.detail}`);
     if (timeLeft() >= MIN_FALLBACK_MS) {
       model = FALLBACK_MODEL;
       usedFallback = true;
       attempt = await callModel(FALLBACK_MODEL, posting, timeLeft(), simulate);
-      if (!attempt.ok) {
-        failures.push(attempt.kind);
-        console.warn(`[analyze] ${FALLBACK_MODEL} failed (${attempt.kind}): ${attempt.detail}`);
-      }
+      attempts.push(attempt);
     } else {
-      console.warn(`[analyze] skipped fallback: only ${Math.round(timeLeft() / 1000)}s left`);
+      fallbackSkipped = true;
     }
   }
 
   // 4. Both failed (or no time for the fallback) -> polite error,
   //    based on the LAST model's problem
   if (!attempt.ok) {
-    const last = failures[failures.length - 1];
+    const last = attempt.kind;
     if (last === "rate_limited") {
       return fail(429, "rate_limited", "Too many requests right now. Please try again in a minute.");
     }
@@ -82,13 +124,14 @@ export async function POST(request: Request) {
   }
 
   // 5. "Is it in the text?" checks (keep the model's own text; only remove clear fakes)
-  const { data, removed } = verify(attempt.data, posting);
-  if (removed.length) console.warn("[analyze] removed unverified values:", removed);
+  const checked = verify(attempt.data, posting);
+  const data = checked.data;
+  removed = checked.removed;
 
   // 6. Not a job posting?
   if (data.role_title === null) {
     return fail(422, "not_a_job", "This doesn't look like a job posting. Try pasting the job description.");
   }
 
-  return Response.json({ ok: true, model, usedFallback, data });
+  return finish(200, { ok: true, model, usedFallback, data });
 }
