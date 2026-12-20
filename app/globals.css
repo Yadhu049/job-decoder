@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Dark mode follows the data-theme attribute on <html> (set before paint by
+   the script in layout.tsx), not only the system setting, so the toggle works. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- colour tokens ---------- */
+:root,
+[data-theme="light"] {
+  --paper: #f6f4ef;      /* page background: warm paper */
+  --card: #fffefb;       /* result sheet */
+  --ink: #1b1d1f;        /* main text */
+  --muted: #6b6a66;      /* labels, secondary text */
+  --line: #e2ded4;       /* hairlines */
+  --accent: #c2410c;     /* signal orange: buttons, focus, flags */
+  --accent-ink: #ffffff; /* text on accent */
+  --mark: #fde68a;       /* highlighter for red-flag quotes */
+  --chip: #efebe2;
+}
+
+/* Dark: ink black + amber */
+[data-theme="dark"] {
+  --paper: #09090b;
+  --card: #131316;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --accent: #fbbf24;
+  --accent-ink: #1c1300;
+  --mark: rgba(251, 191, 36, 0.25);
+  --chip: #1f1f23;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-chip: var(--chip);
+  --font-sans: var(--font-text);       /* Work Sans: body */
+  --font-display: var(--font-headline); /* Plus Jakarta Sans: headline, job title */
+  --font-label: var(--font-text);      /* Work Sans: small labels, counter */
+  --font-brand: var(--font-wordmark);  /* Syne: the JobDecoder name, theme button */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  /* faint paper grain + a soft glow at the top */
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  /* glow once at the top (no repeating band on long pages); grain tiles */
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 560px, 160px 160px;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+::selection {
+  background: var(--mark);
+}
+
+/* Highlighter-pen effect for quoted red flags */
+.mark {
+  background-image: linear-gradient(transparent 52%, var(--mark) 52%, var(--mark) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.15em;
+}
+
+/* Results appear row by row */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .dot {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
 }
