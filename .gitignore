@@ -43,3 +43,6 @@ next-env.d.ts
 # eval posting texts: real third-party postings, kept local only (see evals/SOURCES.md)
 /evals/postings/
 /evals/dev/
+
+# third-party DESIGN.md references (getdesign.md license: no public republishing), local only
+/design-refs/

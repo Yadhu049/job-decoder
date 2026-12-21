@@ -1,34 +1,60 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
 
-type Theme = "light" | "dark";
+type Mode = "light" | "dark";
 
-// The theme lives on <html data-theme>, set before paint by layout.tsx.
-// This component just reads it and flips it.
+// The mode lives on <html data-mode>, set before paint by layout.tsx.
+// This button reads it and flips it, and remembers the choice.
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
   return () => observer.disconnect();
 }
-const read = (): Theme => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+const read = (): Mode => (document.documentElement.dataset.mode === "dark" ? "dark" : "light");
+
+const SWAP_MS = 150; // --text-swap-dur
 
 export default function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
-  const next: Theme = theme === "dark" ? "light" : "dark";
+  const mode = useSyncExternalStore(subscribe, read, () => "light" as Mode);
+  const next: Mode = mode === "dark" ? "light" : "dark";
+  const label = useRef<HTMLSpanElement>(null);
+
+  function apply() {
+    document.documentElement.dataset.mode = next;
+    try {
+      localStorage.setItem("mode", next);
+    } catch {}
+  }
+
+  function flip() {
+    const el = label.current;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el || still) return apply();
+
+    // "Text states swap" from transitions.dev: the old label leaves upward through a blur...
+    el.classList.add("is-exit");
+    setTimeout(() => {
+      // ...then waits below, hidden, while the page cross-fades to the other mode...
+      el.classList.remove("is-exit");
+      el.classList.add("is-enter-start");
+      if (document.startViewTransition) document.startViewTransition(apply);
+      else apply();
+      // ...and rises back in with the new label.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          void el.offsetWidth;
+          el.classList.remove("is-enter-start");
+        }),
+      );
+    }, SWAP_MS);
+  }
 
   return (
-    <button
-      type="button"
-      onClick={() => {
-        document.documentElement.setAttribute("data-theme", next);
-        try {
-          localStorage.setItem("theme", next);
-        } catch {}
-      }}
-      className="rounded-lg border border-line px-3 py-1.5 font-brand text-sm font-bold text-ink transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-      {next === "dark" ? "Dark mode" : "Light mode"}
+    <button type="button" onClick={flip} className="btn btn--quiet btn--sm">
+      <span ref={label} className="t-text-swap">
+        {next === "dark" ? "Dark mode" : "Light mode"}
+      </span>
     </button>
   );
 }

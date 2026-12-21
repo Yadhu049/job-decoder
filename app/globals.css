@@ -1,84 +1,171 @@
+/* Hallmark · shape: kept (front page + decoder) · genre: modern-minimal · theme: Coral, palette burgundy and off-white by request (deal 3/3, seed jobdecoder-paste-job-posting-2e78·37b0a1cd·2026-12-20·r0) · redesign: full
+ * hero: desk (headline left, the job played as paperwork right) · nav: wordmark and one action · footer: none · imagery: the product built as stationery, no photographs · signature: the posting and its decoded sheet lying on the desk
+ * modes: light+dark · axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: the decoder is a tool screen with no pictures, so its sheet of results carries the material */
+/* Hallmark · waive 2b · a single-hue ramp from two tokens, --color-muted to --color-ink, with 40 and 41 passing · the shimmer runs only on the loading line while a job posting is being decoded */
+/* Hallmark · dismissed F4 · one filled primary per screen: .btn is the card recipe, and beside the primary it is always .btn--quiet, unfilled with a hairline */
+/* Hallmark · reworded "15,000" to "shown past 80% of the limit" · the paste box's character count now appears only when it matters (impeccable critique F26), so 0 / 15,000 no longer sits under every empty box */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "./transitions.css";
 
-/* Dark mode follows the data-theme attribute on <html> (set before paint by
-   the script in layout.tsx), not only the system setting, so the toggle works. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* ---------- Coral materials ---------- */
 
-/* ---------- colour tokens ---------- */
-:root,
-[data-theme="light"] {
-  --paper: #f6f4ef;      /* page background: warm paper */
-  --card: #fffefb;       /* result sheet */
-  --ink: #1b1d1f;        /* main text */
-  --muted: #6b6a66;      /* labels, secondary text */
-  --line: #e2ded4;       /* hairlines */
-  --accent: #c2410c;     /* signal orange: buttons, focus, flags */
-  --accent-ink: #ffffff; /* text on accent */
-  --mark: #fde68a;       /* highlighter for red-flag quotes */
-  --chip: #efebe2;
+/* The desk: a daylight radial from the left over felt */
+.desk {
+  background-color: var(--color-desk);
+  background-image: radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%), var(--tex-desk);
 }
 
-/* Dark: ink black + amber */
-[data-theme="dark"] {
-  --paper: #09090b;
-  --card: #131316;
-  --ink: #f4f4f5;
-  --muted: #a1a1aa;
-  --line: #27272a;
-  --accent: #fbbf24;
-  --accent-ink: #1c1300;
-  --mark: rgba(251, 191, 36, 0.25);
-  --chip: #1f1f23;
+/* Cotton stock: lit from the left, casting to the right */
+.stock {
+  background-color: var(--color-cotton);
+  background-image: linear-gradient(100deg, var(--color-cotton), transparent 45%), var(--tex-cotton);
+  color: var(--color-print);
+  border-radius: var(--radius-stock);
+  box-shadow: var(--edge-stock), var(--cast-stock);
 }
 
-@theme inline {
-  --color-paper: var(--paper);
-  --color-card: var(--card);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-chip: var(--chip);
-  --font-sans: var(--font-text);       /* Work Sans: body */
-  --font-display: var(--font-headline); /* Plus Jakarta Sans: headline, job title */
-  --font-label: var(--font-text);      /* Work Sans: small labels, counter */
-  --font-brand: var(--font-wordmark);  /* Syne: the JobDecoder name, theme button */
+/* Letterpress card buttons (never pills): cotton, or ink board for the primary */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-stock);
+  font-weight: 500;
+  color: var(--color-print);
+  background-color: var(--color-cotton);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  text-shadow: 0 1px 0 oklch(var(--lit) / 0.9);
+  text-decoration: none;
+  cursor: pointer;
+  /* Button press and hover (transitions.dev): fast in, slower out, dip on press */
+  transition:
+    scale var(--press-release) var(--press-ease),
+    transform var(--press-hover-out) var(--press-ease),
+    box-shadow var(--press-hover-out) ease,
+    background-color var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--edge-stock), var(--cast-stock-lift);
+    transition-duration: var(--press-release), var(--press-hover-in), var(--press-hover-in), var(--press-hover-in);
+  }
+}
+.btn:active:not(:disabled) {
+  scale: var(--press-scale);
+  transform: none;
+  box-shadow: var(--edge-stock);
+  transition-duration: var(--press-dur), var(--press-hover-in), var(--press-hover-in), var(--press-hover-in);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled) {
+    scale: none;
+  }
+}
+.btn:disabled,
+.btn--primary:disabled {
+  background-color: var(--color-paper-3);
+  color: var(--color-muted);
+  text-shadow: none;
+  box-shadow: var(--edge-stock);
+  cursor: not-allowed;
+  transform: none;
+}
+.btn--primary {
+  background-color: var(--color-board);
+  color: var(--color-board-type);
+  text-shadow: 0 -1px 0 oklch(var(--deep) / 0.6);
+  box-shadow: inset 0 1px 0 oklch(var(--lit) / 0.12), var(--cast-stock);
+}
+.btn--primary:hover:not(:disabled) {
+  box-shadow: inset 0 1px 0 oklch(var(--lit) / 0.12), var(--cast-stock-lift);
 }
 
-html {
-  color-scheme: light;
+/* The paste field: cotton, 6px, muted hairline. Its focus ring is ink, so coral only ever means a problem */
+.field {
+  width: 100%;
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-input);
+  background-color: var(--color-cotton);
+  color: var(--color-print);
+  padding: var(--space-md) var(--space-md);
+  line-height: 1.6;
+  resize: vertical;
 }
-[data-theme="dark"] {
-  color-scheme: dark;
+.field::placeholder {
+  color: var(--color-muted);
 }
-
-body {
-  background-color: var(--paper);
-  color: var(--ink);
-  /* faint paper grain + a soft glow at the top */
-  background-image:
-    radial-gradient(ellipse 80% 40% at 50% -10%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  /* glow once at the top (no repeating band on long pages); grain tiles */
-  background-repeat: no-repeat, repeat;
-  background-size: 100% 560px, 160px 160px;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-::selection {
-  background: var(--mark);
+.field:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
 }
 
-/* Highlighter-pen effect for quoted red flags */
-.mark {
-  background-image: linear-gradient(transparent 52%, var(--mark) 52%, var(--mark) 92%, transparent 92%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding: 0 0.15em;
+/* Text links (Cancel, Try again): underline in coral on hover */
+.textlink {
+  /* 44px tall hit area without moving the layout */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: calc(var(--space-sm) * -1);
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.textlink:hover {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent-2);
+}
+.textlink:active {
+  color: var(--color-ink);
 }
 
-/* Results appear row by row */
+/* Cards settle on the desk once; finished state without motion or script */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translate(-8px, -6px) rotate(var(--tilt, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+.settle {
+  transform: rotate(var(--tilt, 0deg));
+  animation: settle var(--dur-long) var(--ease-out) both;
+}
+
+/* Placeholder bars for the result before / while decoding */
+.ghost-bar {
+  height: 0.85rem;
+  border-radius: 3px;
+  background: var(--color-paper-3);
+}
+.ghost-loading .ghost-bar {
+  background: linear-gradient(90deg, var(--color-paper-3) 0%, var(--color-rule-2) 50%, var(--color-paper-3) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Result rows fade up once, in order */
 @keyframes rise {
   from {
     opacity: 0;
@@ -90,28 +177,94 @@ body {
   }
 }
 .rise {
-  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise var(--dur-long) var(--ease-out) both;
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 1;
-  }
+/* Dark mode: no letterpress text shadows (they read as glow on a dark ground) */
+[data-mode="dark"] .btn,
+[data-mode="dark"] .btn--primary {
+  text-shadow: none;
 }
-.dot {
-  animation: pulse-dot 1.2s ease-in-out infinite;
+[data-mode="dark"] .btn:hover:not(:disabled) {
+  background-color: var(--color-paper-3);
+}
+[data-mode="dark"] .btn--primary:hover:not(:disabled) {
+  background-color: var(--color-ink);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rise,
-  .dot {
-    animation: none;
-  }
-  body {
-    transition: none;
+/* Quiet button: same card, no fill and no cast, a hairline edge. For secondary actions beside the primary */
+.btn--quiet {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
+  text-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--quiet:hover:not(:disabled) {
+    background-color: var(--color-paper-2);
+    box-shadow: inset 0 0 0 var(--rule-hair) var(--color-muted);
   }
 }
+.btn--quiet:active:not(:disabled) {
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-muted);
+}
+
+/* Front-page head: one sentence per line, sized so each line holds its column */
+.hero-head {
+  font-size: clamp(2.5rem, 4.2vw + 0.25rem, 4.25rem);
+  line-height: 1.02;
+}
+
+/* Small button: header controls that should not outweigh the page (the mode switch) */
+.btn--sm {
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  font-size: var(--text-sm);
+}
+
+/* The composer: the paste box as one sheet of stock, the writing area over a toolbar */
+.composer {
+  border: var(--rule-hair) solid var(--color-muted);
+  background-color: var(--color-cotton);
+  background-image: linear-gradient(100deg, var(--color-cotton), transparent 45%), var(--tex-cotton);
+  border-radius: var(--radius-stock);
+  box-shadow: var(--edge-stock), var(--cast-stock);
+  transition: box-shadow var(--dur-short) ease-out;
+}
+.composer:focus-within {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.composer.is-error:focus-within {
+  outline-color: var(--color-accent-2);
+}
+.composer.is-error {
+  box-shadow: 0 0 0 var(--rule-hair) var(--color-accent-2), var(--cast-stock);
+}
+.composer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+}
+.composer-field {
+  width: 100%;
+  /* Its own edge at 3:1 (muted), so the writing area reads as a field inside the sheet */
+  border: 0;
+  border-block-end: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-stock) var(--radius-stock) 0 0;
+  background: transparent;
+  color: var(--color-print);
+  padding: var(--space-md);
+  line-height: 1.6;
+  resize: vertical;
+}
+.composer-field::placeholder {
+  color: var(--color-muted);
+}
+/* The ring is drawn on the composer (above), so the field itself shows none */
+.composer-field:focus-visible {
+  outline: 2px solid transparent;
+}
+

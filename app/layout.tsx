@@ -1,32 +1,29 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Syne, Work_Sans } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Plus_Jakarta_Sans({ variable: "--font-headline", subsets: ["latin"] }); // headline, job title
-const body = Work_Sans({ variable: "--font-text", subsets: ["latin"] }); // body text and small labels
-const brand = Syne({ variable: "--font-wordmark", subsets: ["latin"], weight: "700" }); // only the "JobDecoder" name
+// Coral theme fonts: General Sans (Fontshare, free for commercial use) for everything,
+// Geist Mono only for figures in a column.
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "JobDecoder",
   description: "Paste a job posting and get the facts: role, pay, experience, skills and red flags.",
 };
 
-// Sets the theme before the first paint (no flash): the visitor's saved choice,
-// otherwise light. See node_modules/next/dist/docs, "Preventing Flash".
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+// Applies the saved mode before the first paint, so the page never flashes the wrong one.
+// No saved choice means light.
+const modeScript = `(function(){try{if(localStorage.getItem("mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme="light"
-      suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${brand.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${mono.variable} h-full`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
       </head>
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

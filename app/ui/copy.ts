@@ -3,27 +3,29 @@
 export const MIN_CHARS = 40; // same limits as the API route
 export const MAX_CHARS = 15_000;
 
-export const HINT = "Paste the job description (and the title, company and location, if they're separate).";
+// The paste box: one short instruction, then the detail people miss
+export const LABEL = "Paste a job posting";
+export const HINT = "Include the title, company and location if they sit apart from the description";
 
-// Cute, exclamatory, no emojis. Keys match the API's error codes.
+// Friendly and short: at most one exclamation, no emojis. Keys match the API’s error codes.
 export const ERRORS: Record<string, string> = {
-  empty: "Hey there! This box is empty! Paste a job posting and let's decode it together!",
-  url_only: "Ooh, a link! We can't open links just yet. Copy the job text from the page and paste it here!",
-  too_short: "That's a tiny one! Paste a bit more of the posting so there's something to decode!",
-  too_long: "Whoa, that's a lot of text! Paste just the job description (under 15,000 characters)!",
-  not_a_job: "Hmm, that doesn't look like a job posting! Unless the job is eating pasta. Try pasting a job description!",
-  busy: "The AI is swamped right now! Give it a minute and try again!",
-  rate_limited: "Too many requests at once! Take a short breather and try again in a minute!",
-  offline: "Can't reach the server! Check your connection and try again!",
-  ai_error: "Oops! Something went a little sideways! Please try again!",
+  empty: "This box is empty. Paste a job posting to get started!",
+  url_only: "Links don’t work yet. Copy the job text from the page and paste it here!",
+  too_short: "That’s too short to decode. Paste more of the posting!",
+  too_long: "That’s over 15,000 characters. Paste just the job description!",
+  not_a_job: "This doesn’t look like a job posting. Unless the job is eating pasta!",
+  busy: "The AI is busy right now. Try again in a minute!",
+  rate_limited: "Too many requests at once. Try again in a minute!",
+  offline: "Can’t reach the server. Check your connection and try again.",
+  ai_error: "Something went wrong. Please try again!",
 };
 export const errorText = (code: string) => ERRORS[code] ?? ERRORS.ai_error;
 
 // Changes while the user waits (by seconds elapsed)
 export function loadingText(seconds: number) {
-  if (seconds >= 12) return "Sorry, the AI is busy! Still trying...";
-  if (seconds >= 5) return "Taking a bit longer than usual...";
-  return "Decoding the posting...";
+  if (seconds >= 12) return "Sorry, the AI is busy! Still trying…";
+  if (seconds >= 5) return "Taking a bit longer than usual…";
+  return "Decoding the posting…";
 }
 
 // Same checks as the API, run first so obvious problems cost nothing
