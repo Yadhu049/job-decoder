@@ -2,6 +2,7 @@ import { callModel, type Attempt, type Tokens } from "@/lib/gemini";
 import { verify, type Removal } from "@/lib/verify";
 import { hashText, logRequest, newRequestId, PROMPT_VERSION } from "@/lib/log";
 import { cacheKey, getCached, setCached } from "@/lib/cache";
+import { findInjection, INJECTION_WHY } from "@/lib/injection";
 import { modelDayUsedUp, secondsToReset, takeModelCall, takeVisitor, visitorIp } from "@/lib/limits";
 import { timingSafeEqual } from "node:crypto";
 
@@ -187,6 +188,12 @@ export async function POST(request: Request) {
   const checked = verify(attempt.data, posting);
   const data = checked.data;
   removed = checked.removed;
+
+  // 5b. Text written for an AI inside the posting is a red flag the model can't be talked out of
+  const planted = findInjection(posting);
+  if (planted && data.role_title !== null && !data.red_flags.some((f) => f.quote.includes(planted) || planted.includes(f.quote))) {
+    data.red_flags = [{ quote: planted, why: INJECTION_WHY }, ...data.red_flags];
+  }
 
   // 6. Not a job posting?
   if (data.role_title === null) {

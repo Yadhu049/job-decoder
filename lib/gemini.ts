@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { JobAnalysis, jobAnalysisJsonSchema, PROMPT } from "./job-schema";
+import { wrapPosting } from "./injection";
 
 // One attempt with one Gemini model.
 // Returns the schema-checked analysis, or a failure "kind" the route can act on.
@@ -57,7 +58,7 @@ async function attemptOnce(
   try {
     const res = await ai.models.generateContent({
       model,
-      contents: posting,
+      contents: wrapPosting(posting), // inside <job_posting> markers (lib/injection.ts)
       config: {
         systemInstruction: PROMPT,
         responseMimeType: "application/json",
