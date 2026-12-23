@@ -195,6 +195,19 @@ export async function POST(request: Request) {
     data.red_flags = [{ quote: planted, why: INJECTION_WHY }, ...data.red_flags];
   }
 
+  // 6a. Planted instructions AND "not a job": the instructions may be what made the model
+  //     say so, so warn the user instead of quietly calling it "not a job".
+  if (planted && data.role_title === null) {
+    const body = {
+      ok: false,
+      code: "hidden_instructions",
+      message: "This text contains hidden instructions aimed at AI tools.",
+      quote: planted,
+    };
+    if (cache === "miss") setCached(key, { status: 422, body });
+    return finish(422, body);
+  }
+
   // 6. Not a job posting?
   if (data.role_title === null) {
     const body = { ok: false, code: "not_a_job", message: "This doesn't look like a job posting. Try pasting the job description." };

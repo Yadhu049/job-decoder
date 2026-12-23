@@ -6,7 +6,7 @@ import Result, { Ghost, type Success } from "./result";
 import ThinkingLine from "./thinking-line";
 
 // Problems with what was pasted (no "Try again": the fix is in the box)
-const INPUT_PROBLEMS = ["empty", "too_short", "too_long", "url_only", "not_a_job"];
+const INPUT_PROBLEMS = ["empty", "too_short", "too_long", "url_only", "not_a_job", "hidden_instructions"];
 // Daily limits: trying again today won't help, so no "Try again" link
 const NO_RETRY = ["visitor_daily", "app_daily"];
 

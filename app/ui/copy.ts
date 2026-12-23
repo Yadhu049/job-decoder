@@ -13,6 +13,7 @@ export const ERRORS: Record<string, string> = {
   url_only: "Links don’t work yet. Copy the job text from the page and paste it here!",
   too_short: "That’s too short to decode. Paste more of the posting!",
   too_long: "That’s over 15,000 characters. Paste just the job description!",
+  hidden_instructions: "This text contains hidden instructions aimed at AI tools! Be careful with this posting.",
   not_a_job: "This doesn’t look like a job posting. Unless the job is eating pasta!",
   busy: "The AI is busy right now. Try again in a minute!",
   rate_limited: "Too many requests at once. Try again in a minute!",
