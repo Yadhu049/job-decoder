@@ -17,6 +17,10 @@ export const ERRORS: Record<string, string> = {
   busy: "The AI is busy right now. Try again in a minute!",
   rate_limited: "Too many requests at once. Try again in a minute!",
   offline: "Can’t reach the server. Check your connection and try again.",
+  // Rate limits (see lib/limits.ts)
+  slow_down: "Whoa, that’s a lot of decoding! Give it a minute and try again.",
+  visitor_daily: "You’ve decoded 20 postings today! Come back tomorrow for more.",
+  app_daily: "JobDecoder has used up today’s free AI quota! It’ll be back tomorrow.",
   ai_error: "Something went wrong. Please try again!",
 };
 export const errorText = (code: string) => ERRORS[code] ?? ERRORS.ai_error;

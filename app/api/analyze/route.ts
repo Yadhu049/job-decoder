@@ -2,6 +2,8 @@ import { callModel, type Attempt, type Tokens } from "@/lib/gemini";
 import { verify, type Removal } from "@/lib/verify";
 import { hashText, logRequest, newRequestId, PROMPT_VERSION } from "@/lib/log";
 import { cacheKey, getCached, setCached } from "@/lib/cache";
+import { modelDayUsedUp, secondsToReset, takeModelCall, takeVisitor, visitorIp } from "@/lib/limits";
+import { timingSafeEqual } from "node:crypto";
 
 // POST /api/analyze   body: { "text": "<job posting>" }
 // Runs on our server only, so the API key never reaches the browser.
@@ -13,6 +15,16 @@ const TOTAL_BUDGET_MS = 25_000; // the user never waits longer than this
 const MAIN_LIMIT_MS = 15_000; // Flash-Lite's own limit
 const MIN_FALLBACK_MS = 15_000; // only try Flash if at least this much time is left
 // (A polite error beats a rushed or low-quality answer.)
+
+// Trusted callers (the eval script) send this secret in "x-no-cache" to skip the
+// cache and the per-visitor limit. Without the secret the header does nothing.
+const BYPASS_SECRET = process.env.CACHE_BYPASS_SECRET ?? "";
+const trusted = (header: string | null) => {
+  if (!BYPASS_SECRET || !header) return false;
+  const a = Buffer.from(header);
+  const b = Buffer.from(BYPASS_SECRET);
+  return a.length === b.length && timingSafeEqual(a, b);
+};
 
 const MIN_CHARS = 40; // real Telegram/WhatsApp posts can be this short
 const MAX_CHARS = 15_000;
@@ -70,6 +82,12 @@ export async function POST(request: Request) {
     return Response.json({ ...body, meta }, { status });
   };
   const fail = (status: number, code: string, message: string) => finish(status, { ok: false, code, message });
+  // A limit was reached: 429 with Retry-After, so clients know when to come back
+  const limited = async (code: string, message: string, retryAfterS: number) => {
+    const res = await finish(429, { ok: false, code, message, retryAfterS });
+    res.headers.set("Retry-After", String(retryAfterS));
+    return res;
+  };
 
   // 1. Read and check the input (no AI involved, costs nothing)
   let text: unknown;
@@ -97,9 +115,10 @@ export async function POST(request: Request) {
   const simulate = request.headers.get("x-simulate"); // dev-only testing switch (see lib/gemini.ts)
 
   // 1b. Cache: the same posting with the same prompt -> instant answer, no AI call.
-  //     "x-no-cache: 1" skips it (the eval uses this to always get a fresh answer).
+  //     Only a trusted caller (the eval, with the secret) can skip it.
+  const isTrusted = trusted(request.headers.get("x-no-cache"));
   const key = cacheKey(posting, MAIN_MODEL);
-  if (request.headers.get("x-no-cache") === "1" || simulate) {
+  if (isTrusted || simulate) {
     cache = "skipped";
   } else {
     const hit = getCached(key);
@@ -110,10 +129,29 @@ export async function POST(request: Request) {
     cache = "miss";
   }
 
+  // 1c. This visitor's allowance (4 a minute, 20 a day). Cached answers above never count.
+  if (!isTrusted) {
+    const v = takeVisitor(visitorIp(request));
+    if (!v.ok) {
+      return v.why === "day"
+        ? limited("visitor_daily", "You've reached today's limit for this device.", v.retryAfterS)
+        : limited("slow_down", "Too many decodes in a minute.", v.retryAfterS);
+    }
+  }
+
+  // One Gemini call, if the whole app still has allowance for that model today and this minute.
+  // A capped call counts as a "rate_limited" failure, so the fallback logic below handles it.
+  const tryModel = async (m: string, ms: number): Promise<Attempt> => {
+    if (!simulate && !takeModelCall(m).ok) {
+      return { ok: false, kind: "rate_limited", detail: "app cap", model: m, ms: 0, tokens: null };
+    }
+    return callModel(m, posting, ms, simulate);
+  };
+
   // 2. Main model
   let model = MAIN_MODEL;
   let usedFallback = false;
-  let attempt: Attempt = await callModel(MAIN_MODEL, posting, Math.min(MAIN_LIMIT_MS, timeLeft()), simulate);
+  let attempt: Attempt = await tryModel(MAIN_MODEL, Math.min(MAIN_LIMIT_MS, timeLeft()));
   attempts.push(attempt);
 
   // 3. Fallback model, only if there's realistically enough time
@@ -121,7 +159,7 @@ export async function POST(request: Request) {
     if (timeLeft() >= MIN_FALLBACK_MS) {
       model = FALLBACK_MODEL;
       usedFallback = true;
-      attempt = await callModel(FALLBACK_MODEL, posting, timeLeft(), simulate);
+      attempt = await tryModel(FALLBACK_MODEL, timeLeft());
       attempts.push(attempt);
     } else {
       fallbackSkipped = true;
@@ -131,6 +169,10 @@ export async function POST(request: Request) {
   // 4. Both failed (or no time for the fallback) -> polite error,
   //    based on the LAST model's problem
   if (!attempt.ok) {
+    // The whole app has used today's free quota for the main model
+    if (modelDayUsedUp(MAIN_MODEL)) {
+      return limited("app_daily", "JobDecoder has used today's free AI quota.", secondsToReset());
+    }
     const last = attempt.kind;
     if (last === "rate_limited") {
       return fail(429, "rate_limited", "Too many requests right now. Please try again in a minute.");

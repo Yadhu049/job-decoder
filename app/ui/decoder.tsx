@@ -7,6 +7,8 @@ import ThinkingLine from "./thinking-line";
 
 // Problems with what was pasted (no "Try again": the fix is in the box)
 const INPUT_PROBLEMS = ["empty", "too_short", "too_long", "url_only", "not_a_job"];
+// Daily limits: trying again today won't help, so no "Try again" link
+const NO_RETRY = ["visitor_daily", "app_daily"];
 
 type State =
   | { kind: "idle" }
@@ -189,9 +191,11 @@ export default function Decoder() {
           {state.kind === "error" && !inputProblem && (
             <div role="alert" className="t-error-msg flex flex-wrap items-center justify-between gap-3 border-l-2 border-accent-2 py-1 pl-4">
               <p>{errorText(state.code)}</p>
-              <button type="button" onClick={() => decode(text)} className="textlink text-sm">
-                Try again
-              </button>
+              {!NO_RETRY.includes(state.code) && (
+                <button type="button" onClick={() => decode(text)} className="textlink text-sm">
+                  Try again
+                </button>
+              )}
             </div>
           )}
         </div>

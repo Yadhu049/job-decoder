@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "eval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evals/run.ts"
+    "eval": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evals/run.ts"
   },
   "dependencies": {
     "@google/genai": "^3.11.1",

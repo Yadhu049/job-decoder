@@ -15,7 +15,12 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const POSTINGS_DIR = join(ROOT, "postings");
 const RESULTS_DIR = join(ROOT, "results");
 const URL_BASE = process.env.EVAL_URL ?? "http://localhost:3000";
-const PAUSE_MS = 1500; // between calls, to stay under the free-tier rate limit
+const BYPASS_SECRET = process.env.CACHE_BYPASS_SECRET ?? "";
+if (!BYPASS_SECRET) {
+  console.error("CACHE_BYPASS_SECRET is missing from .env.local (the eval needs it to skip the cache).");
+  process.exit(1);
+}
+const PAUSE_MS = 5_000; // at most 12 requests a minute: under the app cap (14/min) and Google's 15/min
 const REQUEST_TIMEOUT_MS = 40_000; // the route's own budget is 25 s
 
 // ---------- types ----------
@@ -209,8 +214,9 @@ async function main() {
     try {
       const res = await fetch(`${URL_BASE}/api/analyze`, {
         method: "POST",
-        // always a fresh answer: never measure cached results
-        headers: { "content-type": "application/json", "x-no-cache": "1" },
+        // always a fresh answer: never measure cached results. The secret (from .env.local)
+        // also lifts the per-visitor limit; the app-wide caps still apply.
+        headers: { "content-type": "application/json", "x-no-cache": BYPASS_SECRET },
         body: JSON.stringify({ text: posting }),
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
