@@ -1,30 +1,36 @@
 // Rate limits: per-visitor and app-wide caps, day boundaries, unknown models.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LIMITS, modelDayUsedUp, secondsToReset, takeModelCall, takeVisitor, visitorIp } from "../lib/limits.ts";
+import { LIMITS, limitsStore, modelDayUsedUp, secondsToReset, takeModelCall, takeVisitor, visitorIp } from "../lib/limits.ts";
 
-test("a visitor gets 4 a minute, then a 'minute' refusal with a wait", () => {
-  const results = [1, 2, 3, 4, 5].map(() => takeVisitor("test-visitor-a"));
+test("tests run on the memory store (no Redis settings here)", () => {
+  assert.equal(limitsStore, "memory");
+});
+
+test("a visitor gets 4 a minute, then a 'minute' refusal with a wait", async () => {
+  const results = [];
+  for (let i = 0; i < 5; i++) results.push(await takeVisitor("test-visitor-a"));
   assert.ok(results.slice(0, 4).every((r) => r.ok));
   const fifth = results[4];
   assert.ok(!fifth.ok && fifth.why === "minute" && fifth.retryAfterS > 0);
 });
 
-test("visitors are counted separately", () => {
-  assert.ok(takeVisitor("test-visitor-b").ok);
+test("visitors are counted separately", async () => {
+  assert.ok((await takeVisitor("test-visitor-b")).ok);
 });
 
-test("a model's daily cap stops calls and reports the day as used up", () => {
+test("a model's daily cap stops calls and reports the day as used up", async () => {
   LIMITS.models["test-model"] = { perMinute: 100, perDay: 3 };
-  const calls = [1, 2, 3, 4].map(() => takeModelCall("test-model"));
+  const calls = [];
+  for (let i = 0; i < 4; i++) calls.push(await takeModelCall("test-model"));
   assert.ok(calls.slice(0, 3).every((c) => c.ok));
   const fourth = calls[3];
   assert.ok(!fourth.ok && fourth.why === "day");
-  assert.ok(modelDayUsedUp("test-model"));
+  assert.ok(await modelDayUsedUp("test-model"));
 });
 
-test("a model without a configured limit is never capped", () => {
-  assert.ok(takeModelCall("some-other-model").ok);
+test("a model without a configured limit is never capped", async () => {
+  assert.ok((await takeModelCall("some-other-model")).ok);
 });
 
 test("the daily reset is less than a day away", () => {

@@ -9,6 +9,9 @@ import { timingSafeEqual } from "node:crypto";
 // POST /api/analyze   body: { "text": "<job posting>" }
 // Runs on our server only, so the API key never reaches the browser.
 
+// Vercel may run this function for up to 30 s (our own budget below is 25 s)
+export const maxDuration = 30;
+
 const MAIN_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_MODEL = "gemini-3.8-flash";
 
@@ -132,7 +135,7 @@ export async function POST(request: Request) {
 
   // 1c. This visitor's allowance (4 a minute, 20 a day). Cached answers above never count.
   if (!isTrusted) {
-    const v = takeVisitor(visitorIp(request));
+    const v = await takeVisitor(visitorIp(request));
     if (!v.ok) {
       return v.why === "day"
         ? limited("visitor_daily", "You've reached today's limit for this device.", v.retryAfterS)
@@ -143,7 +146,7 @@ export async function POST(request: Request) {
   // One Gemini call, if the whole app still has allowance for that model today and this minute.
   // A capped call counts as a "rate_limited" failure, so the fallback logic below handles it.
   const tryModel = async (m: string, ms: number): Promise<Attempt> => {
-    if (!simulate && !takeModelCall(m).ok) {
+    if (!simulate && !(await takeModelCall(m)).ok) {
       return { ok: false, kind: "rate_limited", detail: "app cap", model: m, ms: 0, tokens: null };
     }
     return callModel(m, posting, ms, simulate);
@@ -171,7 +174,7 @@ export async function POST(request: Request) {
   //    based on the LAST model's problem
   if (!attempt.ok) {
     // The whole app has used today's free quota for the main model
-    if (modelDayUsedUp(MAIN_MODEL)) {
+    if (await modelDayUsedUp(MAIN_MODEL)) {
       return limited("app_daily", "JobDecoder has used today's free AI quota.", secondsToReset());
     }
     const last = attempt.kind;
