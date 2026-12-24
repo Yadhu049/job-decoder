@@ -12,7 +12,8 @@ export type Success = { ok: true; model: string; usedFallback: boolean; data: Jo
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const known = (v: string) => v !== "unclear";
 // Display only: ranges read "6 to 8" (house style), and a trailing full stop goes
-const ranges = (s: string) => s.replace(/(\d)\s*[–—-]\s*(\d)/g, "$1 to $2");
+// "₹6–8 LPA" and "55.000 € – 65.000 €" read "6 to 8", "55.000 € to 65.000 €" (a currency sign may sit beside the dash)
+const ranges = (s: string) => s.replace(/(\d[kK]?)(\s*[€$£₹]?)\s*[–—-]\s*(?=[€$£₹]?\s*\d)/g, "$1$2 to ");
 const asShown = (s: string) => ranges(s).replace(/[.\s]+$/, "");
 
 function years({ min, max }: JobAnalysis["years_experience"]) {

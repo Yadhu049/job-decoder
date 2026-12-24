@@ -13,7 +13,10 @@ export default function Home() {
           </Link>
           <ThemeToggle />
         </header>
-        <Landing to="/decode" label="Decode a job posting" />
+        {/* The page's main content, so screen readers can jump straight to it */}
+        <main>
+          <Landing to="/decode" label="Decode a job posting" />
+        </main>
       </div>
     </div>
   );
