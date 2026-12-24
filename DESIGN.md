@@ -7,8 +7,8 @@ the palette was changed on request to **burgundy and off-white**.
 ## Character
 
 Paperwork on a desk. The page is an off-white desk lit from the left; the things you work with are
-sheets of cotton stock lying on it. The front page shows a rough posting and the clean sheet it turns
-into. On the decoder, the result is one sheet.
+sheets of cotton stock lying on it. The front page is text only (headline, one sentence, the button).
+On the decoder, the result is one sheet.
 
 Two modes, light and dark, chosen with the three-icon switch at the top right: light (the default),
 dark, or system (follows the device and changes with it). The choice is remembered in `localStorage` ("mode"). Dark is re-derived from the light tokens, never inverted: same burgundy hue,
@@ -58,7 +58,7 @@ Labels are sentence case, `font-medium text-muted`. No uppercase labels, no lett
 
 - **Red flags:** the row before Summary. The label is burgundy with a drawn pennant icon (`FlagIcon`,
   1.5 stroke) and the count ("1 red flag"); the quote is set a step larger, and the line under it reads
-  "Why it matters: …". No side bar, no highlight. The front-page sample uses the same icon.
+  "Why it matters: …". No side bar, no highlight.
 
 ## Layout
 
@@ -66,7 +66,7 @@ Labels are sentence case, `font-medium text-muted`. No uppercase labels, no lett
   monitor; 1.5 stroke) in one hairline group, the chosen one raised like a small card (`.theme-switch`).
 - Front-page headline: one sentence per line ("Read the posting." / "Keep the facts.").
 - Decoder: no visible heading; the paste box's label is the instruction line, set at lead size.
-- Front page hero: headline and one sentence on the left, two tilted sheets on the right (stacked below on phones).
+- Front page hero: headline, one sentence and the button, left-aligned and centred in the first screen. No picture.
 - Decoder: posting form on the left, result sheet on the right (laptops); one column on phones and
   tablets. The result sheet only appears once there is text or a result; before the first decode the
   preview sheet is laptop-only.
@@ -91,7 +91,6 @@ Transitions come from transitions.dev (free tier, adapted to our tokens in `app/
 | Where | Transition | What it does |
 |---|---|---|
 | Front-page headline, line, button; decoder headline | Texts reveal | rise 12px out of a 3px blur, 40ms apart |
-| Front-page sheets | Hallmark `.settle` | settle onto the desk once, with `--tilt` |
 | Loading line | Thinking states | shimmers while it holds; at 5s and 12s the old line leaves upward and the new one rises in |
 | Placeholder sheet | shimmer bars | while decoding |
 | Result | Skeleton reveal | fades in out of a 2px blur; rows then rise in order (`.rise`) |

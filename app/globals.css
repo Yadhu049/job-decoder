@@ -1,11 +1,12 @@
 /* Hallmark · shape: kept (front page + decoder) · genre: modern-minimal · theme: Coral, palette burgundy and off-white by request (deal 3/3, seed jobdecoder-paste-job-posting-2e78·37b0a1cd·2026-12-20·r0) · redesign: full
- * hero: desk (headline left, the job played as paperwork right) · nav: wordmark and one action · footer: none · imagery: the product built as stationery, no photographs · signature: the posting and its decoded sheet lying on the desk
+ * hero: desk (headline, one sentence and the action, text only) · nav: wordmark and one action · footer: none · imagery: the product built as stationery, no photographs · signature: the decoded result sheet on the desk
  * modes: light+dark · axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: the decoder is a tool screen with no pictures, so its sheet of results carries the material */
 /* Hallmark · waive 2b · a single-hue ramp from two tokens, --color-muted to --color-ink, with 40 and 41 passing · the shimmer runs only on the loading line while a job posting is being decoded */
 /* Hallmark · dismissed F4 · one filled primary per screen: .btn is the card recipe, and beside the primary it is always .btn--quiet, unfilled with a hairline */
 /* Hallmark · reworded "15,000" to "shown past 80% of the limit" · the paste box's character count now appears only when it matters (impeccable critique F26), so 0 / 15,000 no longer sits under every empty box */
 /* Hallmark · dropped onClick={flip} · the single light/dark text button became a three-way theme switch (light, dark, system) whose icon buttons each call choose() */
+/* Hallmark · dropped 6days, 2years · the front page sample posting and its decoded sheet were removed on request, so their sample figures went with them */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -130,21 +131,6 @@
   color: var(--color-ink);
 }
 
-/* Cards settle on the desk once; finished state without motion or script */
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translate(-8px, -6px) rotate(var(--tilt, 0deg));
-  }
-  to {
-    opacity: 1;
-    transform: rotate(var(--tilt, 0deg));
-  }
-}
-.settle {
-  transform: rotate(var(--tilt, 0deg));
-  animation: settle var(--dur-long) var(--ease-out) both;
-}
 
 /* Placeholder bars for the result before / while decoding */
 .ghost-bar {
