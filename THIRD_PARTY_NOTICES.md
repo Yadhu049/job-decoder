@@ -30,11 +30,10 @@ SOFTWARE.
 
 ## Transitions.dev
 
-`app/transitions.css`, `app/ui/thinking-line.tsx`, the text swap in `app/ui/theme-toggle.tsx` and the
-shake in `app/ui/decoder.tsx` adapt free transitions from Transitions.dev (https://transitions.dev),
+`app/transitions.css`, `app/ui/thinking-line.tsx` and the shake in `app/ui/decoder.tsx` adapt free transitions from Transitions.dev (https://transitions.dev),
 Copyright (c) 2026 Jakub Antalik / Transitions.dev. The transitions are free to use and modify in
 personal and commercial projects; the library itself may not be redistributed. Used here: thinking
-states, text states swap, skeleton loader and reveal, error state shake, texts reveal, button press
+states, skeleton loader and reveal, error state shake, texts reveal, button press
 and hover. Full terms: https://transitions.dev/terms.html
 
 ## Fonts

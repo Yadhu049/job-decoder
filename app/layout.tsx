@@ -12,8 +12,9 @@ export const metadata: Metadata = {
 };
 
 // Applies the saved mode before the first paint, so the page never flashes the wrong one.
-// No saved choice means light.
-const modeScript = `(function(){try{if(localStorage.getItem("mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}})()`;
+// data-pref = the visitor's choice (light, dark or system); data-mode="dark" = what is showing.
+// "system" follows the device's setting. No saved choice means light.
+const modeScript = `(function(){try{var p=localStorage.getItem("mode");if(p!=="dark"&&p!=="system")p="light";var e=document.documentElement;e.dataset.pref=p;if(p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))e.dataset.mode="dark"}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

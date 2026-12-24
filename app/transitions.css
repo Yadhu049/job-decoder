@@ -1,6 +1,6 @@
 /* Transitions from transitions.dev (https://transitions.dev), by Jakub Antalik.
    Free for personal and commercial use; the library itself may not be redistributed.
-   Used: thinking states, text states swap, skeleton reveal, error state shake,
+   Used: thinking states, skeleton reveal, error state shake,
    texts reveal, button press and hover. Colours mapped to JobDecoder's tokens;
    texts reveal runs as a one-shot keyframe so the page is complete without script. */
 
@@ -14,12 +14,6 @@
   --think-base: var(--color-muted);
   --think-highlight: var(--color-ink);
   --think-ease: ease-in-out;
-
-  /* text states swap */
-  --text-swap-dur: 150ms;
-  --text-swap-translate-y: 4px;
-  --text-swap-blur: 2px;
-  --text-swap-ease: ease-in-out;
 
   /* skeleton reveal */
   --reveal-dur: 400ms;
@@ -115,30 +109,6 @@
   transform: translateY(var(--think-distance));
   filter: blur(var(--think-blur));
   opacity: 0;
-}
-
-/* ---------- Text states swap: the Dark mode / Light mode label ---------- */
-.t-text-swap {
-  display: inline-block;
-  transform: translateY(0);
-  filter: blur(0);
-  opacity: 1;
-  transition:
-    transform var(--text-swap-dur) var(--text-swap-ease),
-    filter var(--text-swap-dur) var(--text-swap-ease),
-    opacity var(--text-swap-dur) var(--text-swap-ease);
-  will-change: transform, filter, opacity;
-}
-.t-text-swap.is-exit {
-  transform: translateY(calc(var(--text-swap-translate-y) * -1));
-  filter: blur(var(--text-swap-blur));
-  opacity: 0;
-}
-.t-text-swap.is-enter-start {
-  transform: translateY(var(--text-swap-translate-y));
-  filter: blur(var(--text-swap-blur));
-  opacity: 0;
-  transition: none;
 }
 
 /* ---------- Skeleton reveal: the result arriving where the placeholder was ---------- */
@@ -239,7 +209,6 @@
   .t-think-text::before {
     display: none !important;
   }
-  .t-text-swap,
   .t-input {
     transition: none !important;
   }

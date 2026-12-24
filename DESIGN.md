@@ -10,8 +10,8 @@ Paperwork on a desk. The page is an off-white desk lit from the left; the things
 sheets of cotton stock lying on it. The front page shows a rough posting and the clean sheet it turns
 into. On the decoder, the result is one sheet.
 
-Two modes, light (default) and dark, switched by the button at the top right and remembered in
-`localStorage` ("mode"). Dark is re-derived from the light tokens, never inverted: same burgundy hue,
+Two modes, light and dark, chosen with the three-icon switch at the top right: light (the default),
+dark, or system (follows the device and changes with it). The choice is remembered in `localStorage` ("mode"). Dark is re-derived from the light tokens, never inverted: same burgundy hue,
 sheets lighter than the desk, hairline edges instead of drop shadows, light paper grain.
 
 ## Colour
@@ -47,8 +47,7 @@ Labels are sentence case, `font-medium text-muted`. No uppercase labels, no lett
 - `.btn`: a letterpress card button, 48px tall, never a pill. `.btn--primary` is the ink board.
   One primary per screen area. Hover lifts by 1px, press sinks by 1px; disabled changes fill, ink and
   cursor, not just opacity.
-- `.btn--quiet`: unfilled, hairline edge. Any button that sits beside the primary (Try an example) and the
-  Dark mode / Light mode switch. One filled primary per screen.
+- `.btn--quiet`: unfilled, hairline edge. Any button that sits beside the primary. One filled primary per screen.
 - `.composer`: the paste box as one sheet of stock (after the code windows and composers in the
   Resend and Vercel systems): the writing area, its edge drawn in muted at 3:1, and a toolbar with Try an example and Decode (Cmd/Ctrl Enter
   also decodes, not shown on screen). Ink focus ring on the whole sheet; burgundy edge on an input
@@ -56,7 +55,6 @@ Labels are sentence case, `font-medium text-muted`. No uppercase labels, no lett
 - `.field`: the old paste box (kept for reference, no longer used on /decode). Cotton, 6px radius, muted hairline, ink focus ring (burgundy is kept for problems:
   the error border, red flags, the over-limit counter).
 - `.textlink`: Cancel and Try again. Underlined, burgundy underline on hover, 44px tall hit area.
-- `.btn--sm`: 40px, small text. Header controls (the mode switch) so they never outweigh the page.
 
 - **Red flags:** the row before Summary. The label is burgundy with a drawn pennant icon (`FlagIcon`,
   1.5 stroke) and the count ("1 red flag"); the quote is set a step larger, and the line under it reads
@@ -64,7 +62,8 @@ Labels are sentence case, `font-medium text-muted`. No uppercase labels, no lett
 
 ## Layout
 
-- Both pages: wordmark on the left, the Dark mode / Light mode switch (quiet) on the right.
+- Both pages: wordmark on the left, the theme switch on the right: three 36px icon buttons (sun, moon,
+  monitor; 1.5 stroke) in one hairline group, the chosen one raised like a small card (`.theme-switch`).
 - Front-page headline: one sentence per line ("Read the posting." / "Keep the facts.").
 - Decoder: no visible heading; the paste box's label is the instruction line, set at lead size.
 - Front page hero: headline and one sentence on the left, two tilted sheets on the right (stacked below on phones).
@@ -97,7 +96,7 @@ Transitions come from transitions.dev (free tier, adapted to our tokens in `app/
 | Placeholder sheet | shimmer bars | while decoding |
 | Result | Skeleton reveal | fades in out of a 2px blur; rows then rise in order (`.rise`) |
 | Input problem (empty, too short...) | Error state shake | paste box shakes once and gets a burgundy border; typing clears it |
-| Dark mode / Light mode | Text states swap | label leaves upward, the page cross-fades (View Transitions), the new label rises in |
+| Theme switch | View Transitions | the page cross-fades softly between light and dark |
 | Buttons | Button press and hover | hover in 120ms, out 200ms, press dips to 97% |
 
 All of it is switched off under `prefers-reduced-motion`. Animations that hold a final transform sit
